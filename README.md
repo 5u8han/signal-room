@@ -8,7 +8,7 @@ The public portfolio has three pages:
 - **Work** (`dist/work.html`) — selected experience, searchable filters and detailed role summaries.
 - **About** (`dist/about.html`) — career timeline, capability map, education, certifications and public links.
 
-Two separate utilities remain available: **After Hours Radio** (`dist/music.html`) for the self-hosted Webamp player, and the **owner dashboard** (`dist/dashboard.html`) for recorded analytics. The dashboard accepts recorded data only; its former synthetic demonstration mode has been removed. It remains protected by Cloudflare Access in production.
+The site also has a compact, global Webamp music utility that floats above every page without taking layout space. The **owner dashboard** (`dist/dashboard.html`) records analytics; it accepts recorded data only and remains protected by Cloudflare Access in production.
 
 ## Local preview
 
@@ -32,7 +32,7 @@ The code is prepared for Cloudflare Workers with static assets. No deployment wa
 
 - [`PORTFOLIO-HANDOFF.md`](PORTFOLIO-HANDOFF.md) records page scope and content decisions.
 - [`HOMELAB.md`](HOMELAB.md) describes the interactive room, media and their limits.
-- [`MUSIC.md`](MUSIC.md) covers the independent Webamp player.
+- [`MUSIC.md`](MUSIC.md) covers the floating Webamp player.
 - [`THIRD-PARTY.md`](THIRD-PARTY.md) records bundled fonts and Webamp notices.
 
 JavaScript syntax and local links can be checked with `npm run check`; the source also retains API and interaction tests for maintenance.

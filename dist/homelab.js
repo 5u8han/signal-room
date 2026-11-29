@@ -277,4 +277,5 @@ function dispose(){
   if(disposed)return;disposed=true;lifetime.abort();if(raf)cancelAnimationFrame(raf);raf=0;clearTimeout(toastTimer);observer.disconnect();resizeObserver.disconnect();releaseTheme();for(const effect of effects)effect.dispose();if(audio){audio.noise.stop();audio.ctx.close().catch(()=>{});audio=null;}if(audioStarting)audioStarting.close().catch(()=>{});
 }
 window.addEventListener('pagehide',dispose,{once:true});
+window.addEventListener('portfolio:routewillchange',dispose,{once:true});
 start();

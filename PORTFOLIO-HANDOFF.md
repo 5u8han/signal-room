@@ -18,7 +18,7 @@ The public pages omit phone number and street address. They publish the selected
 
 ## Supporting routes
 
-- `music.html` remains as an optional, separate Webamp utility.
+- Webamp is a floating, persistent utility in the shared site shell; it does not have its own page or take space in the page layout.
 - `dashboard.html` remains an owner-only analytics workspace, configured to show recorded data only. It is not linked as a public portfolio page.
 - Design comparison pages, concept variants, synthetic analytics, reference recordings and their screenshots were removed. Software maintenance checks remain in the source.
 

@@ -15,6 +15,7 @@ export async function initializeAnalytics(){if(mounted)return;mounted=true;if(lo
  document.addEventListener('click',event=>{if(event.target.closest('[data-privacy-open]'))show();if(event.target.closest('[data-resume-download]'))recordEvent('resume_download');const item=event.target.closest('[data-open]');if(item)recordEvent('case_open',{case:item.dataset.open});const external=event.target.closest('a[href^="http"]');if(external&&new URL(external.href).origin!==location.origin)recordEvent('outbound_click',{destination:new URL(external.href).hostname})});
  let engaged=0,sent=false,last=performance.now();const timer=setInterval(()=>{const now=performance.now();if(!document.hidden)engaged+=Math.min(2,(now-last)/1000);last=now;if(engaged>=15&&!sent&&consent){sent=true;recordEvent('engagement');clearInterval(timer)}},1000);window.addEventListener('pagehide',()=>clearInterval(timer),{once:true});
  window.addEventListener('portfolio:themechange',event=>recordEvent('theme_change',{theme:event.detail.theme}));
+ window.addEventListener('portfolio:routechange',()=>pageView());
  document.addEventListener('play',event=>{if(event.target instanceof HTMLVideoElement)recordEvent('film_play',{film:event.target.dataset.reelVideo||'original-illustration'})},true);
  window.addEventListener('storage',event=>{if(event.key==='sub-analytics'){consent=event.newValue==='granted'&&!protectedChoice();pageView()}});
  let choice=null;try{choice=localStorage.getItem('sub-analytics')}catch{}if(choice===null&&!protectedChoice())show();pageView();

@@ -28,7 +28,7 @@ During a rear PSU repair, the room turns to expose the rear panels and the websi
 
 The site provides Dark, Light and Dusk themes and can follow the visitor's desktop setting. Dusk is stored as `evening` for compatibility. An additional theme has not been selected. The theme picker uses the circular ink-reveal transition documented in [INK-BLEED.md](research/INK-BLEED.md).
 
-The animation stops while hidden or offscreen and respects reduced-motion settings. The room uses generated image planes, CSS 3D transforms, character sprites and canvas effects. It is not a full 3D model, real management dashboard or live connection to Sub's infrastructure. The equipment readings and repair cases are illustrative simulation states. The separately linked radio and owner analytics dashboard are utility pages, not part of the homelab simulation.
+The animation stops while hidden or offscreen and respects reduced-motion settings. The room uses generated image planes, CSS 3D transforms, character sprites and canvas effects. It is not a full 3D model, real management dashboard or live connection to Sub's infrastructure. The equipment readings and repair cases are illustrative simulation states. The floating Webamp player and owner analytics dashboard are utilities, not part of the homelab simulation.
 
 ## Implementation map
 

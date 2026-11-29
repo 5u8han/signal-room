@@ -1,4 +1,5 @@
 const bookmark='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h11v16L12 16.5 6.5 20Z"/></svg>';
+const workLifetime=new AbortController();
 const profileResponse=await fetch('profile-data.json');
 if(!profileResponse.ok)throw new Error('Work data is unavailable');
 const profileData=await profileResponse.json();
@@ -71,7 +72,8 @@ document.querySelector('#case-save').addEventListener('click',()=>save(currentIt
 viewer.addEventListener('click',event=>{if(event.target===viewer){const r=viewer.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)viewer.close()}});
 viewer.addEventListener('close',()=>{const fallback=document.querySelector(`[data-open="${currentItems[currentIndex]?.id}"]`);(opener?.isConnected?opener:fallback||document.querySelector('[data-filter="All"]')).focus({preventScroll:true})});
 viewer.addEventListener('keydown',event=>{if(event.target instanceof HTMLInputElement||event.target instanceof HTMLSelectElement)return;if(event.key==='ArrowRight'){event.preventDefault();stepCase(1)}if(event.key==='ArrowLeft'){event.preventDefault();stepCase(-1)}});
-window.addEventListener('storage',event=>{if(event.key!=='portfolio-saved')return;try{const next=JSON.parse(event.newValue||'[]');if(Array.isArray(next)){saved=new Set(next.filter(id=>projects.some(p=>p.id===id)));render()}}catch{/* Retain valid local state. */}});
+window.addEventListener('storage',event=>{if(event.key!=='portfolio-saved')return;try{const next=JSON.parse(event.newValue||'[]');if(Array.isArray(next)){saved=new Set(next.filter(id=>projects.some(p=>p.id===id)));render()}}catch{/* Retain valid local state. */}},{signal:workLifetime.signal});
+window.addEventListener('portfolio:routewillchange',()=>{workLifetime.abort();if(viewer.open)viewer.close()},{once:true});
 render();
 const parameters=new URLSearchParams(location.search);
 const initial=parameters.get('case') || parameters.get('project');

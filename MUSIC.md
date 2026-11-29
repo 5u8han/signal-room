@@ -1,19 +1,13 @@
-# After Hours Radio
+# Floating music utility
 
-Open `/music.html`, or use **Webamp** in the homelab controls. It opens in a separate tab so music can keep playing while browsing the portfolio.
+A small Winamp-inspired button stays fixed to the bottom-left of the viewport. It occupies no page layout space. Clicking it opens a compact transport for the locally hosted original track, **Late Shift**. The custom controls use the self-hosted Webamp bundle in `dist/vendor/webamp/`; the full classic Webamp windows render in an offscreen host and remain hidden.
 
-The classic player is the official **Webamp 2.3.1** bundle, self-hosted under `dist/vendor/webamp/`. Its upstream MIT license is retained beside it. The bundled classic skin needs no third-party asset requests.
+The utility has previous, play/pause, next, and volume controls. The track and volume persist between visits. The default preference attempts playback when the site loads, then retries from the visitor's first interaction if the browser blocks autoplay. Choosing Pause is remembered and prevents automatic restarts. A click outside or Escape closes the compact controls without interrupting playback.
 
-**Late Shift** is an original 48-second stereo synth composition rendered locally by `scripts/generate-music.py`. It includes pads, bass, plucked synth and percussion. Regeneration requires Python 3 and FFmpeg. No commercial song, streaming service or external music library is included.
+Navigation between Home, Work, and About uses the site's shared page shell. Webamp is initialized once and remains mounted while those page contents change, so the track continues without interruption. The browser's native navigation still works for modified clicks, external destinations, and unsupported routes.
 
-Playback starts from the Play control. The optional “Play when I open Radio” preference is stored only in the browser and attempts automatic playback on later visits; browser autoplay restrictions may still require a click. Webamp provides volume, seeking, repeat, equalizer and playlist controls. Native browser audio controls are the fallback when Webamp cannot initialize. The scene's ambient sound and Radio are separate controls.
-
-This integration uses the documented Webamp `renderInto`, playback, media-status, repeat and volume APIs. No private Redux/media implementation is required.
-
-The companion status waits for Webamp's visible seek control to advance before showing Playing. A startup request with no progress offers a retry after eight seconds; a later stall offers a retry after 6.5 seconds without progress. Manual seeking restarts verification. Watchdog decisions pause while the tab is hidden and timing rebases on return, so background timer suspension cannot stop a healthy track. This handles Webamp's optimistic PLAYING status when a browser rejects autoplay, without reading private player internals.
+**Late Shift** is an original 48-second stereo synth composition. The scene's ambient sound remains an independent control.
 
 - Upstream: https://github.com/captbaritone/webamp
-- Documentation: https://docs.webamp.org/docs/api/instance-methods/
+- API methods: https://docs.webamp.org/docs/api/instance-methods/
 - Browser autoplay behavior: https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay
-
-The local MP3 is a 44.1 kHz stereo, 48-second original composition. Playback stays opt-in to respect browser autoplay rules.

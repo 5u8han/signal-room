@@ -16,13 +16,12 @@
   <link rel="preload" as="image" href="assets/homelab/room-front.png">
   <link rel="stylesheet" href="common.css">
   <link rel="stylesheet" href="studio.css">
-  <link rel="stylesheet" href="tech-reels.css">
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="homelab.css">
-  <link rel="stylesheet" href="home-content.css">
+  <link rel="stylesheet" href="home-summary.css">
   <script type="module" src="common.js"></script>
   <script type="module" src="homelab.js"></script>
-  <script type="module" src="home-content.js"></script>
+  <script type="module" src="home-summary.js"></script>
 </head>
 <body data-page="home" data-home="homelab" class="home-page">
   <header id="site-header"></header>
@@ -77,66 +76,34 @@
           <button type="button" id="lab-greet"><span aria-hidden="true">↗</span>Say hello</button>
           <button type="button" id="lab-step" hidden>Next step →</button>
         </div>
-        <div class="homelab-controls-right"><a class="homelab-radio" href="music.html" target="_blank" rel="noopener"><span aria-hidden="true">♫</span> Webamp <span class="sr-only">(opens in a new tab)</span></a><button type="button" id="lab-console-open" aria-haspopup="dialog">Console <span aria-hidden="true">&gt;_</span></button><button type="button" id="lab-scenarios-open" aria-haspopup="dialog">Choose an incident <span aria-hidden="true">+</span></button><button type="button" id="lab-reset" aria-label="Reset the lab to healthy operation" title="Reset the lab">↺</button></div>
+        <div class="homelab-controls-right"><button type="button" id="lab-console-open" aria-haspopup="dialog">Console <span aria-hidden="true">&gt;_</span></button><button type="button" id="lab-scenarios-open" aria-haspopup="dialog">Choose an incident <span aria-hidden="true">+</span></button><button type="button" id="lab-reset" aria-label="Reset the lab to healthy operation" title="Reset the lab">↺</button></div>
       </div>
       <p class="homelab-announcement sr-only" id="lab-announcement" role="status"></p>
       <p class="homelab-quiet-note" id="lab-quiet-note" hidden>Motion is quiet. Inspect the room or use Next step to follow a repair.</p>
       <p class="homelab-toast" id="lab-toast" role="status" hidden></p>
     </section>
-    <section class="home-practice" id="practice" aria-labelledby="practice-title">
-      <div class="container">
-        <div class="home-practice-heading" data-enter>
-          <p class="micro"><span>01</span> / THE PRACTICE</p>
-          <h2 id="practice-title" class="display">START WITH<br>THE PERSON.<br><span>FOLLOW THE SIGNAL.</span></h2>
-          <p class="home-practice-lead">Support, infrastructure, networks, and hardware all meet in the same place: the system someone needs to rely on.</p>
+    <section class="signal-summary" id="signal-summary" aria-labelledby="summary-title">
+      <div class="container signal-summary-inner">
+        <div class="signal-summary-copy" data-summary-reveal>
+          <p class="micro"><span>01</span> / SUPPORT TO SYSTEMS</p>
+          <h2 id="summary-title" class="display">THE PERSON.<br>THE PLATFORM.<br><span>THE HARDWARE.</span></h2>
+          <p>Sub works across support engineering, infrastructure, datacenter operations, networking, and hands-on hardware—following a problem from the first signal through the verified fix.</p>
+          <a href="work.html">Explore the work <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="home-discipline-grid" aria-label="Areas of practice">
-          <article class="discipline-card" data-enter>
-            <div class="discipline-top"><span>01 / PEOPLE + DEVICES</span><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="8" y="7" width="32" height="24" rx="2"/><path d="M17 40h14m-7-9v9M13 13h22" stroke="currentColor" stroke-width="1.7"/><circle cx="34" cy="24" r="2" fill="currentColor"/></svg></div>
-            <h3>Support engineering</h3><p>Endpoints, executive support, identity, collaboration spaces, onboarding, and the small details that make technology feel dependable.</p>
-            <div class="discipline-tags"><span>Windows + macOS</span><span>Microsoft 365</span><span>Okta</span></div>
-          </article>
-          <article class="discipline-card" data-enter>
-            <div class="discipline-top"><span>02 / PATHS + PLATFORMS</span><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="10" r="4"/><circle cx="10" cy="37" r="4"/><circle cx="38" cy="37" r="4"/><path d="M24 14v8m0 0-12 11m12-11 12 11M14 37h20" stroke="currentColor" stroke-width="1.7"/></svg></div>
-            <h3>Networks + systems</h3><p>Routing, switching, segmentation, virtualization, and the infrastructure that connects a device to the service it needs.</p>
-            <div class="discipline-tags"><span>Cisco</span><span>VMware</span><span>DNS / VLAN / VPN</span></div>
-          </article>
-          <article class="discipline-card" data-enter>
-            <div class="discipline-top"><span>03 / RACKS + RECOVERY</span><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="10" y="5" width="28" height="38" rx="2"/><path d="M14 12h20v7H14zm0 11h20v7H14zm0 11h20v5H14z" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="15.5" r="1" fill="currentColor"/><circle cx="17" cy="26.5" r="1" fill="currentColor"/></svg></div>
-            <h3>Datacenter + hardware</h3><p>Server health, iLO/iDRAC/IPMI, diagnostics, firmware, part replacement, deployment, and careful follow-through.</p>
-            <div class="discipline-tags"><span>HPE</span><span>Dell PowerEdge</span><span>Supermicro</span></div>
-          </article>
-          <article class="discipline-card" data-enter>
-            <div class="discipline-top"><span>04 / BENCH + BOARD</span><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M10 13h28v22H10zM15 8v5m6-5v5m6-5v5m6-5v5m-18 22v5m6-5v5m6-5v5m6-5v5M15 20h6v6h-6zm12 0h6m-6 5h6m-18 5h18" stroke="currentColor" stroke-width="1.6"/><circle cx="32" cy="30" r="2" fill="currentColor"/></svg></div>
-            <h3>Electronics + repair</h3><p>Hands-on diagnostics, component-level curiosity, board repair practice, and the patient work of finding what failed.</p>
-            <div class="discipline-tags"><span>Diagnostics</span><span>Parts + tooling</span><span>Personal practice</span></div>
-          </article>
+        <div class="signal-summary-route" data-summary-reveal>
+          <svg viewBox="0 0 900 176" fill="none" role="img" aria-labelledby="summary-path-title summary-path-description">
+            <title id="summary-path-title">A path through Sub’s work</title>
+            <desc id="summary-path-description">From the person and their device, across networks and infrastructure, to the hardware and a verified result.</desc>
+            <path class="summary-route-base" d="M48 88H852"/>
+            <path class="summary-route-trace" d="M48 88H852"/>
+            <g class="summary-route-points">
+              <circle cx="48" cy="88" r="18"/><rect x="225" y="70" width="36" height="36" rx="5"/><path d="m450 66 22 22-22 22-22-22z"/><rect x="657" y="70" width="36" height="36" rx="4"/><circle cx="852" cy="88" r="18"/>
+            </g>
+            <circle class="summary-route-pulse" r="5"><animateMotion dur="6s" repeatCount="indefinite" path="M48 88H852"/></circle>
+            <g class="summary-route-labels"><text x="48" y="145">PEOPLE</text><text x="243" y="145">ENDPOINTS</text><text x="450" y="145">NETWORKS</text><text x="675" y="145">INFRASTRUCTURE</text><text x="852" y="145">OUTCOME</text></g>
+          </svg>
+          <div class="summary-practice-tags" aria-label="Experience across the stack"><span>Support engineering</span><span>Identity + endpoints</span><span>Networks + servers</span><span>Electronics + repair</span></div>
         </div>
-        <a class="home-section-link" href="work.html"><span>Explore experience across every layer</span><b aria-hidden="true">↗</b></a>
-      </div>
-    </section>
-    <section class="home-current container" id="current-work" aria-labelledby="current-title">
-      <div class="current-head" data-enter>
-        <p class="micro"><span>02</span> / THE THROUGH-LINE</p>
-        <h2 id="current-title" class="display">BUILD IT.<br>KEEP IT<br><span>RUNNING.</span></h2>
-      </div>
-      <div class="current-stories">
-        <article class="current-story current-story-main" data-enter>
-          <div class="current-story-meta"><span class="live-dot" aria-hidden="true"></span><span>NOW / SUPPORT ENGINEERING</span><span>CHICAGO</span></div>
-          <p class="current-company">Tropicana Brands Group</p><h3>Support that moves across sites, devices, identity, and meeting rooms.</h3>
-          <p>Senior Desktop Support / Support Engineer · Jul 2025 — Present · Contract</p>
-          <a href="work.html?case=tropicana">Read the work <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="current-story" data-enter>
-          <span class="micro">A LONG-RUNNING BUILD / 2018 →</span><h3>Chicago Lab Services</h3>
-          <p>Built the infrastructure from the ground up. Today, the work continues through on-call troubleshooting, upgrades, patching, and changes.</p>
-          <a href="work.html?case=chicago-lab">Follow the build <span aria-hidden="true">↗</span></a>
-        </article>
-        <aside class="current-aside" data-enter>
-          <svg viewBox="0 0 320 72" fill="none" aria-hidden="true"><path d="M3 36h76l17-17 27 34 27-34 25 34 20-17h122" stroke="currentColor" stroke-width="1.5"/><circle cx="3" cy="36" r="3" fill="currentColor"/><circle cx="317" cy="36" r="3" fill="currentColor"/></svg>
-          <p>Observe the symptom. Trace the path. Make the change. Check the result. Leave the next person a clear record.</p>
-          <a href="about.html">The full experience <span aria-hidden="true">↗</span></a>
-        </aside>
       </div>
     </section>
   </main>

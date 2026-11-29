@@ -1,7 +1,7 @@
 {
   "name": "signal-room",
   "version": "1.0.0",
-  "description": "5u8han.dev \u2014 interactive homelab, engineering portfolio and After Hours Radio",
+  "description": "5u8han.dev — interactive homelab and engineering portfolio",
   "main": "index.js",
   "scripts": {
     "dev": "node server.mjs",
