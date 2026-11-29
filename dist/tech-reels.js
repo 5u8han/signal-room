@@ -14,36 +14,24 @@ function clock(value) {
   return `${String(Math.floor(value / 60)).padStart(2, '0')}:${String(Math.floor(value % 60)).padStart(2, '0')}`;
 }
 
-function pageCopy(context, study) {
-  const title = typeof study === 'object' ? study?.title : '';
-  const family = typeof study === 'object' ? study?.family : '';
+function pageCopy() {
   const page = document.body.dataset.page;
-  const variants = {
-    Depth: 'From the wide view to the smallest connection. Layers and perspective become a way to look at the systems behind everyday work.',
-    Organic: 'A network is a collection of connections. This is an illustrated look at how separate pieces become something that works together.',
-    Typography: 'Clear signals matter, on a screen and inside a system. A short visual interlude about structure, connection and the details between them.',
-    Physics: 'One small change can move an entire system. These short films bring that idea back to circuits, connections and hands-on investigation.',
-    Interaction: 'A response begins with a connection. These films shift the focus from the interface to the hardware and systems behind it.',
-    Scroll: 'Change the point of view and a different detail comes into focus. From infrastructure to the bench, the sequence keeps moving.'
-  };
-  const portfolioCopy = {
-    work: 'Support engineering, datacenter work and network infrastructure share a foundation: understand the connections, then keep them working.',
-    about: 'Sub works across support engineering and datacenter technology, with a hands-on interest in networks, electronics and board-level repair.',
-    lab: 'Two original motion films. Circuits become a landscape; a diagnostic detail becomes the whole frame. A small test of how technical work can feel.',
-    atlas: 'After the experiments, a return to the material: circuits, connections and the hands-on work that inspires this portfolio.'
+  const copy = {
+    home: 'A private home lab is a hands-on system: endpoints, network paths, servers, storage, power and the services they support.',
+    work: 'Support engineering, datacenter operations and network infrastructure share one practice: understand the connections, then keep them working.',
+    about: 'Sub works across support engineering and datacenter technology, with a hands-on practice in networks, electronics and board-level repair.'
   };
   return {
-    label: context === 'atlas' && title ? `A visual interlude / ${title}` : 'Sub / Support engineering & datacenter technology',
-    introduction: context === 'atlas' ? (variants[family] || 'From a large system to one small connection. Two original films explore the technical world behind these visual experiments.') : (portfolioCopy[page] || 'From enterprise support to the datacenter floor. From a network connection to a circuit on the bench. A visual study of the work between scales.'),
-    detail: context === 'atlas' && title ? `A quieter detail after ${title}. The footage below is original test media, made for this portfolio lab.` : 'Original motion illustrations for this portfolio lab. The films are design studies, not footage of employer equipment or facilities.'
+    label: 'Sub / Support engineering & datacenter technology',
+    introduction: copy[page] || copy.home,
+    detail: 'Original motion illustrations, not footage of employer equipment or facilities.'
   };
 }
-
 function screenMarkup(media, wide = false) {
   return `<div class="reel-film${wide ? ' reel-film--wide' : ''}" data-reel="${media.key}">
     <div class="reel-screen" data-reel-screen>
-      <video class="reel-video" muted loop playsinline preload="none" poster="${asset(media.file + '.jpg')}" aria-label="${media.title}: an original silent technology motion illustration" data-reel-video="${media.key}" data-video-kind="original-demo-footage"></video>
-      <div class="reel-screen-top"><span><i></i> ORIGINAL MOTION STUDY</span><span>FILM / ${media.number}</span></div>
+      <video class="reel-video" muted loop playsinline preload="none" poster="${asset(media.file + '.jpg')}" aria-label="${media.title}: an original silent technology motion illustration" data-reel-video="${media.key}" data-video-kind="original-illustration"></video>
+      <div class="reel-screen-top"><span><i></i> ILLUSTRATED SYSTEM</span><span>FILM / ${media.number}</span></div>
       <div class="reel-screen-mark" aria-hidden="true">+</div>
       <div class="reel-screen-bottom"><span>${media.key === 'backbone' ? 'CONNECTIONS / AT EVERY SCALE' : 'LOOK CLOSER / THERE IS A PATTERN'}</span><span>5U8HAN.DEV</span></div>
     </div>
@@ -53,16 +41,16 @@ function screenMarkup(media, wide = false) {
       <span class="reel-time" data-reel-time>00:00 / 00:12</span>
       <button class="reel-native" type="button" data-reel-native aria-pressed="false" aria-label="Show native video controls for ${media.title}">Player controls <span aria-hidden="true">↗</span></button>
     </div>
-    <p class="reel-media-note">SILENT LOOP · ORIGINAL ILLUSTRATION · TEST MEDIA</p>
+    <p class="reel-media-note">SILENT LOOP · ORIGINAL MOTION ILLUSTRATION</p>
   </div>`;
 }
 
 /** Append two independent video sections after the existing main content. */
-export function mountTechReels({ context = 'portfolio', study } = {}) {
+export function mountTechReels({ context = 'portfolio' } = {}) {
   if (currentMount) return currentMount;
   const main = document.querySelector('main#main') || document.querySelector('main');
   if (!main) return { dispose() {} };
-  const copy = pageCopy(context, study);
+  const copy = pageCopy();
   const root = document.createElement('div');
   root.className = 'tech-reels';
   root.dataset.reelContext = context;
@@ -109,7 +97,7 @@ export function mountTechReels({ context = 'portfolio', study } = {}) {
   function readPermission() {
     if (reduce.matches) return false;
     try {
-      const preference = context === 'atlas' ? localStorage.getItem('atlas-motion') ?? localStorage.getItem('portfolio-motion') : localStorage.getItem('portfolio-motion');
+      const preference = localStorage.getItem('portfolio-motion');
       return preference !== 'off';
     } catch { return true; }
   }
@@ -242,10 +230,9 @@ export function mountTechReels({ context = 'portfolio', study } = {}) {
     reconcile();
   };
   listen(window, 'portfolio:motionchange', preferenceChange);
-  listen(window, 'atlas:motionchange', preferenceChange);
   listen(reduce, 'change', preferenceChange);
   listen(window, 'storage', event => {
-    if (['portfolio-motion', 'atlas-motion', null].includes(event.key)) preferenceChange();
+    if (event.key === 'portfolio-motion' || event.key === null) preferenceChange();
   });
   listen(document, 'visibilitychange', reconcile);
   function fitFullWidth() {

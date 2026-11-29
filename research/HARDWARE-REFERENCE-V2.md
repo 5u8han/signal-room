@@ -22,11 +22,11 @@ Researched 2026-11-05 from manufacturer documentation. These are candidate art r
 
 Use three readable equipment zones rather than a wall of identical servers:
 
-1. **Left network edge:** WAN demarcation/shelf (fiber ONT, coax modem, cellular backup), firewall/router, patching and Cisco switches. Fiber primary, coax secondary, cellular tertiary follow Sub's latest instruction. A cellular hotspot is not a satellite link: confirm if a separate satellite terminal should also exist.
+1. **Left network edge:** WAN demarcation/shelf (fiber ONT, coax modem, cellular backup), firewall/router, patching and Cisco switches. Fiber primary, coax secondary, cellular tertiary follow Sub's instruction. The artwork uses cellular backup, not a separate satellite terminal.
 2. **Compute/storage:** a mix of R640, DL380 Gen10 and R740xd fronts, with selected empty bays/blanks, service labels and rack-unit markings. These patterns give the face real structure and usable repair targets.
 3. **AI/power/workbench:** 4U system, optional 8U system after confirmation, small-compute shelf, UPS low in the rack, nearby desktop/repair bench. The 8U enterprise machine should not be automatically inserted just to satisfy a height variety request.
 
-Keep the central ultrawide console legible between or in front of equipment zones. Final rack count, heights, equipment ownership and exact models remain user decisions. Illustration studies should be labelled as model-informed concepts until these are confirmed.
+Keep the central ultrawide console legible between or in front of equipment zones. The room art uses four racks and model-informed visual references. It does not claim Sub owns the pictured manufacturers or exact models.
 
 ## Incident and front/rear staging implications
 
@@ -69,8 +69,4 @@ Keep the central ultrawide console legible between or in front of equipment zone
 - [APC/Schneider SMT1500RM2U product reference](https://www.se.com/us/en/product/SMT1500RM2U/apc-smartups-line-interactive-1500va-rackmount-2u-120v-6x-nema-515r-outlets-smartslot-avr-lcd/)
 - [BITMAIN S19/S19 Pro setup reference and controller front-panel diagram](https://support.bitmain.com/hc/en-us/articles/4403022268697-How-to-set-up-a-new-S19-S19-Pro)
 
-## Only unresolved hardware questions needed now
-
-1. Which exact models/rack heights are actually owned? A rough list or equipment photos can be translated into the rack plan; do not require the user to write a full inventory spreadsheet.
-2. Does “ASICs” mean mining appliances, network/AI accelerators, or both?
-3. Is the tertiary connection AT&T cellular/hotspot only, or should an actual satellite link exist as a fourth path? User's latest wording names a hotspot as the example, so current plan should label it cellular.
+Exact owned model numbers and the meaning of the ASIC reference were not supplied. The website therefore describes illustrated equipment categories and capabilities without claiming an owner inventory.

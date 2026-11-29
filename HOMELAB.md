@@ -1,79 +1,45 @@
 # Interactive home office
 
-The selected home-office study is now the homepage at [http://127.0.0.1:4320/](http://127.0.0.1:4320/). Source is pushed to the private [Signal Room repository](https://github.com/5u8han/signal-room) on `main` and `testing`; the local checkout uses `testing`. Nothing has been deployed to Cloudflare or the public domain. The latest polish uses a continuous glide, white theme-accented chair, richer screens and a separate Webamp Radio page; current browser verification is pending as recorded in QA.md.
+The homepage opens on a full-width, illustrated home-office homelab. Four equipment rack banks sit between a parts and repair bench on the left and a gaming/workstation setup on the right. A central console and small printer table connect the scene. The room has visible service slack and cable runs so it reads as a residential lab. The hardware artwork draws on familiar HPE, Dell PowerEdge, Supermicro, Cisco, UPS, desktop and small-form-factor designs; it is illustrative, not a verified inventory of equipment Sub owns.
 
-## Room and character
+Sub's character is an original stylized derivative of supplied photo references. Original photographs are not included in the site. The room artwork and character atlas are generated assets under `dist/assets/homelab/`; generation provenance is recorded in [HOMELAB-ARTWORK-V3.md](research/HOMELAB-ARTWORK-V3.md).
 
-The full-width front view contains a parts/repair bench on the left, four equipment rack banks, a central management ultrawide over a keyboard/mouse table with a printer underneath, and a gaming/workstation desk on the right. That desk depicts a Samsung-style 49-inch super-ultrawide, Lenovo Legion-style laptop, peripherals and a desktop PC. Cable loops and service slack give the room a home-lab character. The equipment artwork is informed by recognizable HPE, Dell PowerEdge, Supermicro and Cisco forms; it is not a verified inventory or exact engineering rendering of Sub's owned equipment.
+## Visitor controls
 
-Sub's character is an original stylized derivative of the supplied photo references. The transparent atlas contains twelve poses, including seated, walking, alert, console, carrying and repair states. Original portraits are not copied into the website, public asset directory or deployment package.
+- Focus or point at devices to inspect simulated status, activity and related repair details.
+- **Choose an incident** selects a repair story; additional selections queue during an active story.
+- **Auto incidents** turns automatic story selection on or off.
+- **Pause** freezes the room. Reduced-motion and quiet settings are respected; **Next step** advances one repair step.
+- **Traffic** shows or hides animated network paths.
+- **Sound** is off initially and adds restrained room ambience and alert cues when enabled.
+- **Detail view** enlarges the room. Phones can pan the enlarged view while retaining a whole-room mode.
+- **Console** opens the illustrated management feed and a simulated command interface. It never runs commands or connects to real machines.
+- **Reset** restores healthy simulated status and room lighting.
 
-The public generated assets are:
+The parts bench, printer, character and console also have small discoverable interactions.
 
-| Asset | Purpose |
-| --- | --- |
-| `dist/assets/homelab/room-front.png` | Selected home office with the new workspaces and central table |
-| `dist/assets/homelab/room-rear.png` | Matching reverse service view with rear connections and PSU bays |
-| `dist/assets/homelab/sub-atlas.png` | Transparent twelve-pose stylized character sheet |
-| `dist/assets/homelab/chair.png` | Separate gaming-chair prop |
+## Simulated repair stories
 
-Prompts, generation provenance and asset details are recorded in [research/HOMELAB-ARTWORK-V3.md](research/HOMELAB-ARTWORK-V3.md). The earlier environments and separate pixel-art test remain at [room-studies.html](http://127.0.0.1:4320/room-studies.html). Choosing this illustrated home office does not switch the rest of the site to pixel art.
+The scene models redundant PSU failure, storage drive failure, fiber loss and failover, cellular backup, GPU airflow alerts, mains interruption, memory exhaustion, full storage, application recovery, and a workstation spill. Story progress drives device lights, traffic, service status, console messages, character action and lighting. Stories can be selected by visitors or cycled automatically; rear-service view is uncommon during automatic play.
 
-## How to explore
+During a rear PSU repair, the room turns to expose the rear panels and the website applies a temporary dark service-lighting override. The override preserves the visitor's selected theme, including a theme change made during the repair, and releases when recovery finishes or the scene is left.
 
-- Touch or focus a machine to inspect its simulated status, activity and relevant repair stories.
-- **Choose an incident** selects a story. During an existing story, accepted selections queue for later.
-- **Auto incidents** lets the model choose from its story library. Turning it off leaves visitor-selected stories available.
-- **Pause** freezes the room. Reduced-motion and the site's quiet setting are respected; **Next step** advances a repair without continuous animation.
-- **Traffic** shows or hides flowing network paths. Device activity and management screens have independent state.
-- **Sound** is off initially. Enabling it adds a restrained room sound and alert cues; it quiets with pause, motion settings and visibility.
-- **Detail view** enlarges the room for inspection. Phones retain a whole-room overview and can pan the enlarged scene.
-- **Console** opens the illustrated management feed and a small simulated command interface. It does not run system commands or connect to real machines.
-- **Reset** returns the scene to healthy operation and releases temporary service lighting.
+## Themes and motion
 
-The parts bench, printer, character and console have small discoverable interactions. These include lightweight physical motion; they are separate from the main diagnosis and repair sequence.
+The site provides Dark, Light and Dusk themes and can follow the visitor's desktop setting. Dusk is stored as `evening` for compatibility. An additional theme has not been selected. The theme picker uses the circular ink-reveal transition documented in [INK-BLEED.md](research/INK-BLEED.md).
 
-## Ten repair stories
+The animation stops while hidden or offscreen and respects reduced-motion settings. The room uses generated image planes, CSS 3D transforms, character sprites and canvas effects. It is not a full 3D model, real management dashboard or live connection to Sub's infrastructure. The equipment readings and repair cases are illustrative simulation states. The separately linked radio and owner analytics dashboard are utility pages, not part of the homelab simulation.
 
-| Story | Behavior shown |
-| --- | --- |
-| Redundant PSU failure | Host remains online; rear service view exposes the failed module; redundancy is verified afterward |
-| Storage drive failure | The affected member is located, replaced and rebuilt while the pool is degraded |
-| Primary fiber link lost | Traffic fails over to coax and returns to fiber after verification |
-| Cellular backup takes over | Both wired links are unavailable; essential traffic moves to cellular reserve |
-| GPU host airflow alert | Work is reduced before cooling service; fan/temperature recovery is checked |
-| Mains power interrupted | Ambient room lighting falls while UPS-backed equipment remains powered |
-| Compute memory exhausted | Workloads drain, the affected HPE host stops, memory is added and the host returns |
-| Storage capacity reached | Additional capacity is installed and verified without depicting a failed existing drive |
-| Application stopped responding | Host hardware stays healthy while diagnosis and recovery happen through the console |
-| Workstation spill | The affected desk equipment is isolated, an input device is replaced and recovery is checked |
-
-Each story progresses through notice, travel to console, diagnosis, travel to the affected component, repair, verification and return. Story state drives device lights, service health, active WAN, console messages, character actions and room lighting. Ordinary stories cycle without immediate repetition; rear service is rarer automatically but can be selected for review.
-
-## Lighting and themes
-
-Dark, Light and Dusk change both site chrome and room atmosphere. The picker also follows the desktop theme; the saved Dusk value remains `evening` for compatibility. The fourth theme has not been chosen.
-
-During a rare rear PSU service event, the entire room turns to expose the rear panels and the site applies a temporary Dark service-lighting override. `beginThemeOverride()` returns a release function. This does not overwrite the saved preference: if a visitor changes their choice during service, that current choice is restored after recovery. Reset, disposal and page exit release the override. The scene also releases it when it is no longer visible.
-
-## Implementation and limits
+## Implementation map
 
 | File | Responsibility |
 | --- | --- |
-| `dist/index.html`, `dist/homelab.css` | Homepage composition, responsive scene, controls and accessible dialogs |
-| `dist/homelab.js` | Loading, interactions, animation lifecycle, sound, typing panel and theme coordination |
-| `dist/homelab-model.js` | Pure time-stepped incident state, targeting, queue, service health and recovery |
-| `dist/homelab-layout.js` | Authored front/rear equipment bounds and separate actor floor/reach coordinates |
-| `dist/homelab-effects.js` | Drive rings, status/link lights, fans, network packets and live screen graphics |
-| `dist/homelab-actor.js` | Sprite pose rendering, chair motion, service props and small physics interactions |
-| `dist/theme.js` | Shared theme preference, circular reveal and temporary scene overrides |
+| `dist/index.html`, `dist/homelab.css` | Home composition, room styling, controls and accessible dialogs |
+| `dist/homelab.js` | Interactions, animation lifecycle, sound, terminal and theme coordination |
+| `dist/homelab-model.js` | Incident state, targeting, queue, service health and recovery |
+| `dist/homelab-layout.js` | Front/rear device bounds and character coordinates |
+| `dist/homelab-effects.js` | Device lights, network packets, drive rings and screen graphics |
+| `dist/homelab-actor.js` | Character poses, chair movement and lightweight physical interactions |
+| `dist/theme.js` | Theme preference, ink reveal and temporary scene overrides |
 
-The room uses generated image planes with CSS 3D transforms for its turn, plus transparent sprites and canvas effects. It is not fully modeled 3D geometry, a real hardware-management dashboard, or a live connection to Sub's infrastructure. The diagrams, lights and metrics are authored simulation states. The underlying portfolio analytics/dashboard are a separate application feature.
-
-Animation stops when hidden or offscreen, and respects reduced motion. The desktop and phone inspection modes share one normalized world layout so controls and equipment stay aligned.
-
-## Verification and remaining work
-
-At this handoff, `npm run check` and all twenty automated tests have passed. Browser review has exercised desktop, a 390-pixel phone overview/detail view, HPE shutdown during upgrade, and rear PSU lighting with a saved-choice change and restoration. Final visual QA is still being completed; [QA.md](QA.md) is the source for precise final observations and limitations.
-
-Content rewriting remains pending the project-story intake. Sub wants all abilities represented with equal respect; existing résumé-based page copy is provisional. See [research/CONTENT-INTAKE-V2.md](research/CONTENT-INTAKE-V2.md). Further refinement should use the owner's animation feedback, actual hardware/service details and eventual fourth-theme choice.
+Screen content is projected into measured monitor surfaces while retaining their illustrated bezels. If the source room image changes, those screen surfaces need to be measured again. The site keeps an in-memory drawing cadence for the screen effects so animation can pause when not needed.

@@ -5,7 +5,8 @@ const desktop=matchMedia('(prefers-color-scheme: dark)');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const pickers=new Set();
 const overrides=new Map();
-let preference='system',started=false,artwork=null,transition=null,reveal=null,sequence=0;
+let preference='system',started=false,transition=null,reveal=null,sequence=0;
+let fadeTimer=0;
 
 const palettes={
   dark:{paper:'#0d1012',ink:'#f4f1e8',accent:'#dfff55',muted:'#a9b4ac',surface:'#1b2224',rule:'#44504a',pink:'#f78fc9',blue:'#8a91ff'},
@@ -18,21 +19,12 @@ function readPreference(){try{const value=normalizeTheme(localStorage.getItem(ST
 function preferredTheme(){return preference==='system'?(desktop.matches?'dark':'light'):preference}
 function activeOverride(){return[...overrides.values()].at(-1)||null}
 function resolved(){return activeOverride()?.theme||preferredTheme()}
+function syncPickers(){for(const update of pickers)update()}
 export function getThemeState(){
   const theme=resolved(),override=activeOverride();
   return{theme,preference,preferredTheme:preferredTheme(),overridden:Boolean(override),overrideReason:override?.reason||null,palette:{...palettes[theme]}};
 }
-function luminance(hex){const rgb=hex.replace('#','').match(/.{2}/g)?.map(value=>parseInt(value,16)/255);if(!rgb||rgb.length!==3)return 0;return rgb.map(value=>value<=.04045?value/12.92:((value+.055)/1.055)**2.4).reduce((sum,value,index)=>sum+value*[.2126,.7152,.0722][index],0)}
-function applyArtwork(theme){
-  if(!artwork)return;
-  const light=luminance(artwork.background)>.3;
-  root.dataset.artTone=light?'light':'dark';
-  const inverse=theme==='light'&&!light||theme==='dark'&&light||theme==='evening'&&!light;
-  const filters=[];
-  if(inverse)filters.push('invert(1) hue-rotate(180deg)');
-  if(theme==='evening')filters.push('sepia(.26) hue-rotate(320deg) saturate(.78)');
-  root.style.setProperty('--theme-art-filter',filters.join(' ')||'none');
-}
+
 function paint(){
   const state=getThemeState(),{theme,palette}=state;
   root.dataset.theme=theme;
@@ -44,17 +36,18 @@ function paint(){
   let browserColor=document.querySelector('meta[name="theme-color"]');
   if(!browserColor){browserColor=document.createElement('meta');browserColor.name='theme-color';document.head.append(browserColor)}
   browserColor.content=palette.paper;
-  applyArtwork(theme);
-  for(const update of pickers)update();
+  syncPickers();
   window.dispatchEvent(new CustomEvent('portfolio:themechange',{detail:state}));
 }
-function motionAllowed(){return!reduced.matches&&root.dataset.motion!=='off'&&root.dataset.atlasMotion!=='off'}
+function motionAllowed(){return!reduced.matches&&root.dataset.motion!=='off'}
 function cancelReveal(){
   sequence++;
+  window.clearTimeout(fadeTimer);fadeTimer=0;root.classList.remove('theme-fade');
   reveal?.cancel();reveal=null;
   try{transition?.skipTransition()}catch{}
   transition=null;
   root.removeAttribute('data-theme-reveal');
+  syncPickers();
 }
 export function initializeTheme(){
   if(started)return getThemeState();
@@ -76,10 +69,27 @@ export function beginThemeOverride(theme='dark',{reason='equipment service'}={})
   paint();
   return()=>{if(!overrides.delete(token))return;cancelReveal();paint()};
 }
-export function registerArtworkPalette(palette){
-  artwork={...palette};root.dataset.hasArtwork='true';
-  for(const[key,value]of Object.entries(artwork))root.style.setProperty('--study-original-'+key,value);
-  applyArtwork(resolved());
+
+function inkMaskFrames(x,y,maxRadius){
+  const count=96,seed=Math.random()*Math.PI*2;
+  const steps=[0,.08,.18,.32,.49,.66,.82,.94,1];
+  return steps.map((progress,index)=>{
+    const phase=seed+progress*4.2;
+    const scale=progress===0?0.0005:Math.pow(progress,.78)*1.45;
+    const points=[];
+    for(let i=0;i<count;i++){
+      const angle=(i/count)*Math.PI*2;
+      const lobes=Math.pow(Math.max(0,Math.cos(angle*3+phase*.7)),7);
+      const grain=Math.sin(angle*2+phase)*.074+Math.sin(angle*7-phase*.83)*.047+Math.sin(angle*13+seed*1.7+phase*.31)*.026;
+      const radius=index===steps.length-1?maxRadius*1.55:maxRadius*scale*(.94+grain+lobes*.105);
+      points.push(`${(x+Math.cos(angle)*radius).toFixed(1)}px ${(y+Math.sin(angle)*radius).toFixed(1)}px`);
+    }
+    return{offset:progress,clipPath:`polygon(${points.join(',')})`};
+  });
+}
+function crossFadeTheme(){
+  root.classList.add('theme-fade');root.style.setProperty('--theme-fade','460ms');paint();
+  fadeTimer=window.setTimeout(()=>{root.classList.remove('theme-fade');fadeTimer=0},510);
 }
 export async function setTheme(next,event){
   next=normalizeTheme(next);
@@ -94,19 +104,21 @@ export async function setTheme(next,event){
   const rect=target?.getBoundingClientRect?.();
   const x=event?.detail&&Number.isFinite(event.clientX)?event.clientX:(rect?rect.left+rect.width/2:innerWidth-36);
   const y=event?.detail&&Number.isFinite(event.clientY)?event.clientY:(rect?rect.top+rect.height/2:36);
-  const radius=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
-  if(previousTheme===resolved()||!document.startViewTransition||!motionAllowed()){paint();return}
+  const radius=Math.max(Math.hypot(x,y),Math.hypot(innerWidth-x,y),Math.hypot(x,innerHeight-y),Math.hypot(innerWidth-x,innerHeight-y))+8;
+  if(previousTheme===resolved()||!motionAllowed()){paint();return}
+  if(!document.startViewTransition){crossFadeTheme();return}
   root.dataset.themeReveal='active';
+  syncPickers();
   try{
     transition=document.startViewTransition(paint);
     const currentTransition=transition;
     await currentTransition.ready;
     if(token!==sequence)return;
     if(!motionAllowed()){cancelReveal();return}
-    reveal=root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${radius}px at ${x}px ${y}px)`]}, {duration:680,easing:'cubic-bezier(.22,.7,.22,1)',fill:'both',pseudoElement:'::view-transition-new(root)'});
+    reveal=root.animate(inkMaskFrames(x,y,radius), {duration:980,easing:'cubic-bezier(.22,.7,.22,1)',fill:'both',pseudoElement:'::view-transition-new(root)'});
     await reveal.finished.catch(()=>{});
     await currentTransition.finished.catch(()=>{});
-    if(token===sequence){reveal?.cancel();reveal=null;transition=null;root.removeAttribute('data-theme-reveal')}
+    if(token===sequence){reveal?.cancel();reveal=null;transition=null;root.removeAttribute('data-theme-reveal');syncPickers()}
   }catch{if(token===sequence){paint();cancelReveal()}}
 }
 let pickerId=0;
@@ -124,18 +136,21 @@ export function mountThemePicker(container){
   function close(restore=false){open=false;menu.hidden=true;trigger.setAttribute('aria-expanded','false');if(restore)trigger.focus({preventScroll:true})}
   function sync(){
     const state=getThemeState();
+    trigger.setAttribute('aria-disabled',String(root.dataset.themeReveal==='active'));
     for(const button of buttons)button.setAttribute('aria-checked',String(button.dataset.themeChoice===preference));
     host.dataset.override=String(state.overridden);trigger.dataset.activeTheme=state.theme;
     trigger.title=state.overridden?`${themeName(state.theme)} · temporary ${state.overrideReason}`:`${themeName(state.theme)} theme${preference==='system'?' · following desktop':''}`;
     menu.querySelector('.theme-menu-note').textContent=state.overridden?`Temporarily using ${themeName(state.theme)} for ${state.overrideReason}. Your ${preference==='system'?'desktop setting':themeName(state.preferredTheme)+' choice'} returns after service.`:preference==='system'?`Following your desktop: ${themeName(state.theme)}.`:`${themeName(state.theme)} is saved for this browser.`;
   }
-  const blur=()=>queueMicrotask(()=>{if(open&&!host.contains(document.activeElement))close()});
   const outside=event=>{if(!host.contains(event.target))close()};
-  host.addEventListener('focusout',blur,{signal});document.addEventListener('pointerdown',outside,{signal});
-  trigger.addEventListener('click',()=>{if(open)close();else show()},{signal});
+  // A pointer can blur a button before its click in some browsers. Close from
+  // an outside pointer or keyboard navigation, rather than that focus change.
+  document.addEventListener('pointerdown',outside,{signal});
+  trigger.addEventListener('click',()=>{if(root.dataset.themeReveal==='active')return;if(open)close();else show()},{signal});
   for(const button of buttons)button.addEventListener('click',event=>{setTheme(button.dataset.themeChoice,event);close(true)},{signal});
   host.addEventListener('keydown',event=>{
     const current=buttons.indexOf(document.activeElement);
+    if(open&&event.key==='Tab'){close(true);return}
     if(open&&event.key==='Escape'){event.preventDefault();event.stopPropagation();close(true);return}
     if(['ArrowDown','ArrowUp','Home','End'].includes(event.key)){event.preventDefault();show();let index=event.key==='Home'?0:event.key==='End'?buttons.length-1:current<0?(event.key==='ArrowUp'?buttons.length-1:0):(current+(event.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length;buttons[index].focus();return}
     if(open&&/^[a-z]$/i.test(event.key)&&!event.ctrlKey&&!event.metaKey){const found=buttons.find(button=>button.querySelector('strong').textContent.toLowerCase().startsWith(event.key.toLowerCase()));if(found){event.preventDefault();found.focus()}}

@@ -451,7 +451,7 @@ def encode(name,renderer,ffmpeg,ffprobe,replace=False):
     assert renderer(0).tobytes()==renderer(SECONDS).tobytes(),name+' endpoint mismatch'
     poster_frame=renderer(4.9 if name=='backbone' else 5.8)
     poster_frame.save(poster,quality=92,subsampling=0,optimize=True)
-    encoder=subprocess.Popen([ffmpeg,'-hide_banner','-loglevel','error','-y','-f','rawvideo','-pixel_format','rgb24','-video_size',f'{WIDTH}x{HEIGHT}','-framerate',str(FPS),'-i','-','-an','-c:v','libx264','-preset','fast','-crf','21','-maxrate','1500k','-bufsize','3000k','-pix_fmt','yuv420p','-movflags','+faststart','-metadata','comment=Original illustrated datacenter-maintenance scene for Sub; generated test media.',str(video)],stdin=subprocess.PIPE)
+    encoder=subprocess.Popen([ffmpeg,'-hide_banner','-loglevel','error','-y','-f','rawvideo','-pixel_format','rgb24','-video_size',f'{WIDTH}x{HEIGHT}','-framerate',str(FPS),'-i','-','-an','-c:v','libx264','-preset','fast','-crf','21','-maxrate','1500k','-bufsize','3000k','-pix_fmt','yuv420p','-movflags','+faststart','-metadata','comment=Original illustrated datacenter-maintenance scene for Sub.',str(video)],stdin=subprocess.PIPE)
     try:
         for i in range(FPS*SECONDS):
             encoder.stdin.write(renderer(i/FPS).tobytes())

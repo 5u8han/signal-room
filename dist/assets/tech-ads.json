@@ -11,7 +11,7 @@
       "codec": "h264",
       "pixelFormat": "yuv420p",
       "audio": false,
-      "bytes": 162766,
+      "bytes": 162663,
       "faststart": true,
       "video": "tech-ad-backbone.mp4",
       "poster": "tech-ad-backbone.jpg",
@@ -22,7 +22,7 @@
       "title": "The Maintenance Window",
       "description": "An isometric rack aisle: a technician reads a KVM warning, follows the fault, reseats a server module and verifies the restored signal.",
       "frameCount": 360,
-      "sha256": "a8797cb05702752fc5e89723c90f072382d9a5e81d9484093db174c4616688c4"
+      "sha256": "855ea102fd3548418d057ca109b22d12d7b1b45ab9acf6528888ea0a0080ea8b"
     },
     {
       "width": 960,
@@ -32,7 +32,7 @@
       "codec": "h264",
       "pixelFormat": "yuv420p",
       "audio": false,
-      "bytes": 229669,
+      "bytes": 229566,
       "faststart": true,
       "video": "tech-ad-restore.mp4",
       "poster": "tech-ad-restore.jpg",
@@ -43,7 +43,7 @@
       "title": "Follow the Signal",
       "description": "A front-facing network service bay: fiber paths, rack alerts and a KVM diagnostic lead a technician through a physical repair and verification.",
       "frameCount": 360,
-      "sha256": "03143d3c96d1db6f0bc0047eff6c9a3207186a643627d30d534c37b2cb8c0376"
+      "sha256": "6bfe9a679ca8ceed00c3709d12ab7386d9f9d7ceb640b8146c6aaf1eb5442d6c"
     }
   ]
 }

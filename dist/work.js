@@ -62,7 +62,7 @@ function openCase(id,button){currentItems=filtered();currentIndex=currentItems.f
 function stepCase(direction){currentIndex=(currentIndex+direction+currentItems.length)%currentItems.length;showCase();document.querySelector('#case-announcement').textContent=`${currentItems[currentIndex].title}, ${currentIndex+1} of ${currentItems.length}.`}
 grid.addEventListener('click',event=>{const saveButton=event.target.closest('[data-save]');if(saveButton){save(saveButton.dataset.save);return}const openButton=event.target.closest('[data-open]');if(openButton)openCase(openButton.dataset.open,openButton)});
 document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{filter=button.dataset.filter;render()}));
-document.querySelector('#show-all-studies').addEventListener('click',()=>{filter='All';render();document.querySelector('[data-filter="All"]').focus()});
+document.querySelector('#show-all-cases').addEventListener('click',()=>{filter='All';render();document.querySelector('[data-filter="All"]').focus()});
 document.querySelector('#work-sort').addEventListener('change',event=>{sort=event.target.value;render()});
 document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{view=button.dataset.view;grid.classList.toggle('is-list',view==='list');document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)))}));
 document.querySelector('#case-close').addEventListener('click',()=>viewer.close());
@@ -71,7 +71,6 @@ document.querySelector('#case-save').addEventListener('click',()=>save(currentIt
 viewer.addEventListener('click',event=>{if(event.target===viewer){const r=viewer.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)viewer.close()}});
 viewer.addEventListener('close',()=>{const fallback=document.querySelector(`[data-open="${currentItems[currentIndex]?.id}"]`);(opener?.isConnected?opener:fallback||document.querySelector('[data-filter="All"]')).focus({preventScroll:true})});
 viewer.addEventListener('keydown',event=>{if(event.target instanceof HTMLInputElement||event.target instanceof HTMLSelectElement)return;if(event.key==='ArrowRight'){event.preventDefault();stepCase(1)}if(event.key==='ArrowLeft'){event.preventDefault();stepCase(-1)}});
-document.querySelector('#design-comparison').addEventListener('input',event=>{const value=event.target.value;document.querySelector('#compare-stage').style.setProperty('--comparison',value+'%');event.target.setAttribute('aria-valuetext',value+' percent of layout B')});
 window.addEventListener('storage',event=>{if(event.key!=='portfolio-saved')return;try{const next=JSON.parse(event.newValue||'[]');if(Array.isArray(next)){saved=new Set(next.filter(id=>projects.some(p=>p.id===id)));render()}}catch{/* Retain valid local state. */}});
 render();
 const parameters=new URLSearchParams(location.search);

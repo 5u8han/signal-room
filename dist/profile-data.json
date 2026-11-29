@@ -616,8 +616,15 @@
       ]
     }
   ],
-  "credentials": [],
-  "education": [],
+  "credentials": [
+    {"name":"CompTIA A+","status":"listed on public GitHub profile"},
+    {"name":"CompTIA Network+","status":"listed on public GitHub profile"},
+    {"name":"CompTIA Security+","status":"listed on public GitHub profile"},
+    {"name":"ITIL v4 Foundation","status":"in progress"}
+  ],
+  "education": [
+    {"institution":"Northeastern Illinois University","qualification":"Bachelor's in Computer Science","period":"2020–2023"}
+  ],
   "contentPolicy": {
     "omitPhone": true,
     "omitStreetAddress": true,
@@ -625,7 +632,7 @@
     "preserveSuppliedDates": true,
     "metrics": "No quantitative outcomes supplied; do not invent them.",
     "illustrations": "Original generated reconstructions, not photographs of employer systems.",
-    "credentials": "Do not render until the owner confirms status and wording."
+    "credentials": "Render the exact status published on the public GitHub profile."
   },
   "updatedAt": "2026-11-04"
 }

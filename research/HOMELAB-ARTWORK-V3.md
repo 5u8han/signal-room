@@ -1,6 +1,6 @@
 # Home-office hero artwork and implementation
 
-Generated 2026-11-05 with the built-in image_gen tool. The user selected room study 01 and supplied two personal likeness references. Original photographs remain outside the public site; only generated stylized derivatives are shipped.
+Generated 2026-11-05 with the built-in image_gen tool. The selected home-office composition uses two supplied personal likeness references for the stylized character. Original photographs remain outside the public site; only generated stylized derivatives are shipped.
 
 ## Assets
 
@@ -13,7 +13,7 @@ The scene is illustrative and its telemetry is simulated. It does not connect to
 
 ## Prompt: front
 
-Use case: precise-object-edit. Edit target: the supplied generated home office study. Asset type: full width animated website environment base, 16:9 wide, high resolution. Preserve the camera: mostly 2D front-facing room wall with slight 3D depth, all four server rack fronts parallel to picture, no isometric view. Preserve the original warm home-office character, four distinct real-hardware-inspired rack banks, window on left and central management ultrawide. Expand the room composition slightly wider so both side workspaces are useful and all four rack banks stay visible.
+Use case: precise-object-edit. Edit target: the selected generated home-office composition. Asset type: full-width animated website environment base, 16:9 wide, high resolution. Preserve the camera: mostly 2D front-facing room wall with slight 3D depth, all four server rack fronts parallel to picture, no isometric view. Preserve the warm home-office character, four distinct real-hardware-inspired rack banks, window on left and central management ultrawide. Expand the room composition slightly wider so both side workspaces are useful and all four rack banks stay visible.
 
 Required changes: RIGHT side is now a convincing gaming/workstation desk, more substantial and prominent than the original narrow repair bench: a curved Samsung Odyssey-style 49-inch super-ultrawide monitor with true broad 32:9 proportions, dark screen with subtle blue game/desktop glow; an open Lenovo Legion-style gaming laptop on an angled riser to its right; mechanical keyboard, large desk mat, gaming mouse, headphones on stand, microphone boom arm, compact speakers, a dark gaming PC with subdued internal light below/beside the desk. The desk is slightly angled toward the room at far right, mostly frontal. Leave an OPEN SEAT SPACE in front of that desk for an animated seated person; no person and no chair in the base image, they will be composited as moving layers. Enough visible floor foreground for a walking adult.
 
