@@ -1,5 +1,0 @@
-# Themes and film reels
-
-**Themes.** The site has three: Dusk, Night and Day. One is resolved before first paint from the visitor's saved choice or, failing that, from the desktop (Dusk on dark systems, Day on light ones), and changing it runs a circular View Transition from the click point (an immediate change when motion is reduced). The header has one Day/dark switch; the command palette picks Dusk, Night or Day directly, or follows the desktop. The colours, what each one is for and the measured contrast are in [DESIGN.md](DESIGN.md); how the home lab's room changes with them is in [HOMELAB.md](HOMELAB.md).
-
-**Films.** The earlier prototype's comparison page, datacenter "worlds" and looping tech films are retired. They are kept only in `archive/` and `research/`, which stay in Git and never ship in the site or the release zip. The current site has no video: the camera plate is a still moved by scroll, and the scroll chapters are scrubbed image atlases. Adding generated clips is planned in [HIGGSFIELD-BRIEF.md](HIGGSFIELD-BRIEF.md).
