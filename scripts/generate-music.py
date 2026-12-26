@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the original 5u8han Radio track with Python and FFmpeg."""
+"""Render the original After Hours Radio track with Python and FFmpeg."""
 
 from array import array
 from math import cos, exp, pi, sin, sqrt, tau
@@ -123,7 +123,7 @@ def render():
         run([
             "ffmpeg", "-v", "error", "-y", "-i", str(source), "-c:a", "libmp3lame", "-b:a", "128k",
             "-map_metadata", "-1", "-metadata", "title=Late Shift", "-metadata", "artist=5u8han Radio",
-            "-metadata", "album=5u8han Radio", str(DESTINATION),
+            "-metadata", "album=After Hours Radio", str(DESTINATION),
         ], check=True)
     print(f"Rendered {DURATION}s of original stereo audio to {DESTINATION.name}")
 

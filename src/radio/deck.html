@@ -1,0 +1,17 @@
+<section class="radio-deck" aria-label="After Hours Radio player" data-state="loading">
+  <header class="radio-deck-header">
+    <span><strong>WEBAMP</strong><small>STEREO / 44.1 kHz</small></span>
+    <span id="radio-status" role="status">Loading player</span>
+  </header>
+  <div class="radio-screen">
+    <div id="radio-stage" aria-label="Classic Webamp controls"></div>
+    <p id="radio-stage-note">Tuning in…</p>
+    <span class="radio-screen-label" aria-hidden="true">SIGNAL 01</span>
+  </div>
+  <footer class="radio-deck-footer">
+    <button id="radio-transport" type="button" aria-controls="radio-stage" disabled>Play Late Shift</button>
+    <div class="radio-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <audio id="radio-fallback" controls preload="none" loop src="assets/music/late-shift.mp3" aria-label="Play Late Shift with your browser audio controls" hidden></audio>
+  </footer>
+  <noscript><p class="radio-noscript"><a href="assets/music/late-shift.mp3">Listen to Late Shift</a></p></noscript>
+</section>

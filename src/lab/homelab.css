@@ -1,0 +1,176 @@
+/* ═════════════════════════════════════════════════════════════════════════════════════════════
+   The illustrated home lab (the landing hero).
+   Three layouts:
+   - 1200px and up: the room is full width. A small status bubble sits at the bottom right of the room, opposite the hint,
+     and every control is one slim bar under the room.
+   - 761 to 1199px: the room is full width with the name on the wall; the bubble and the hint sit on the floor of the room
+     and the controls are one compact bar under it.
+   - 760px and below: everything stacks (name, room that pans sideways, controls). The bubble rests on the bottom edge of the room.
+   Nothing is drawn behind the text: no scrim, no glow. The name and the tagline are set in a bold sans (Carlito,
+   metric-compatible with Calibri) on the plain wall, clear of the window, the shelves and the racks.
+   Every colour comes from the theme tokens, so Day, Dusk and Night all follow.
+   ═════════════════════════════════════════════════════════════════════════════════════════════ */
+body[data-home=homelab]{--room-brightness:.9;--room-saturation:.96;--room-tint:brightness(1)}
+html[data-theme=dark] body[data-home=homelab]{--room-brightness:.64;--room-saturation:.9;--room-tint:hue-rotate(-6deg)}
+html[data-theme=light] body[data-home=homelab]{--room-brightness:1.02;--room-saturation:.92;--room-tint:brightness(1)}
+html[data-theme=evening] body[data-home=homelab]{--room-brightness:.9;--room-saturation:.96;--room-tint:brightness(1)}
+.homelab{--room-darkness:0;--font-hero:"Carlito","Calibri","Segoe UI",ui-sans-serif,system-ui,sans-serif;--pad:clamp(14px,3.4vw,44px);--strip:color-mix(in oklab,var(--theme-surface) 45%,var(--theme-paper));position:relative;background:var(--theme-paper);isolation:isolate}
+.homelab-art{position:relative;overflow:hidden;background:var(--theme-paper)}
+
+/* The name and the tagline */
+.homelab-copy{position:absolute;z-index:5;top:2.6%;left:17%;max-width:42%;pointer-events:none;color:var(--theme-ink)}
+.homelab-eyebrow{font-family:var(--font-mono);font-size:9px;font-weight:500;letter-spacing:.14em;line-height:1.5;text-transform:uppercase}
+.homelab-copy>.homelab-eyebrow{margin-bottom:2px;font-size:clamp(8px,.7vw,11px)}
+.homelab-copy h1{font-family:var(--font-hero);font-size:clamp(44px,4.6vw,88px);font-weight:700;letter-spacing:-.02em;line-height:.98;margin:0 0 6px;text-wrap:nowrap}
+.homelab-copy h1>span{color:var(--theme-accent);font-size:.8em;letter-spacing:0;margin-left:.04em}
+.homelab-mission{font-family:var(--font-hero);font-size:clamp(14px,1.25vw,23px);font-weight:700;line-height:1.26;letter-spacing:-.005em;text-wrap:balance}
+.homelab-typebar{margin-top:8px;display:flex;align-items:center;gap:12px;width:max-content;max-width:100%;min-width:260px;padding:7px 12px;border:1px solid var(--line-strong);border-radius:.9rem;background:color-mix(in srgb,var(--theme-paper) 85%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font:clamp(9px,.72vw,13px)/1.4 var(--font-mono);color:var(--theme-ink);white-space:nowrap}
+.type-prompt{color:var(--theme-muted);font-size:.83em;flex-shrink:0}.type-cursor{height:1em;width:6px;background:var(--theme-accent);display:inline-block;animation:homelab-cursor 1.15s steps(1) infinite;flex-shrink:0;margin-left:-6px}
+#homelab-typed{min-width:0;overflow:hidden}
+@keyframes homelab-cursor{0%,56%{opacity:1}57%,100%{opacity:0}}
+.homelab-corner{position:absolute;z-index:6;right:3.5%;top:3%;display:flex;align-items:center;gap:9px;padding:.5em .95em;border:1px solid var(--line);border-radius:999px;background:color-mix(in oklab,var(--theme-paper) 55%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--theme-ink);font:9px/1.5 var(--font-mono);letter-spacing:.1em;pointer-events:none}
+.homelab-corner>span:last-child{opacity:.82;border-left:1px solid currentColor;padding-left:12px;margin-left:4px}
+.room-live-dot{display:inline-block;width:5px;height:5px;background:#84e8aa;box-shadow:0 0 9px #84e8aa66;border-radius:50%;flex-shrink:0}
+.homelab-viewport{position:relative;overflow:hidden;outline-offset:-4px!important;perspective:2400px;scrollbar-width:thin;scrollbar-color:#5c7478 #14212a;touch-action:pan-x pan-y}
+.homelab-world{position:relative;width:100%;aspect-ratio:1672/941;transform-style:preserve-3d}
+.room-turntable{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(0);transition:transform 1.75s cubic-bezier(.55,.05,.25,1)}
+.room-turntable.is-rear{transform:rotateY(180deg)}
+.room-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-style:preserve-3d;overflow:hidden;background:#15202a}
+.room-face-front{transform:translateZ(25px)}.room-face-rear{transform:rotateY(180deg) translateZ(25px)}
+.room-depth{position:absolute;inset:1px;background:#17202b;transform:translateZ(-20px);backface-visibility:hidden;pointer-events:none}
+.room-environment{position:absolute;width:100%;height:100%;inset:0;object-fit:fill;max-width:none;filter:brightness(var(--room-brightness)) saturate(var(--room-saturation)) var(--room-tint);transition:filter .7s ease;user-select:none;-webkit-user-drag:none}
+.room-ambient{position:absolute;inset:0;background:#030812;opacity:var(--room-darkness);pointer-events:none;transition:opacity .4s ease}
+.room-emissions{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.room-hotspots{position:absolute;inset:0}
+.room-hotspot{position:absolute;border:1px solid transparent;border-radius:3px;background:none;padding:0;outline-offset:3px;cursor:pointer;min-width:16px;min-height:12px;color:#e3fff0;transition:border-color .2s,background .2s}
+.room-hotspot>.hotspot-marker{position:absolute;right:-5px;top:-5px;border:1px solid #8ce3d9b0;background:#10222bd9;width:15px;height:15px;line-height:13px;font-size:11px;display:grid;place-items:center;opacity:0;transition:opacity .2s}
+.room-hotspot>.hotspot-name{position:absolute;bottom:calc(100% + 8px);left:0;font:9px/1.2 ui-monospace,monospace;letter-spacing:.03em;padding:7px 8px;background:#07131cef;border:1px solid #82d9ce66;white-space:nowrap;opacity:0;transform:translateY(3px);transition:opacity .2s,transform .2s;pointer-events:none;box-shadow:0 3px 20px #0004}
+.room-hotspot:hover,.room-hotspot:focus-visible{border-color:#9beed8a6;background:#72dac109}
+.room-hotspot:hover>.hotspot-marker,.room-hotspot:focus-visible>.hotspot-marker,.room-hotspot:hover>.hotspot-name,.room-hotspot:focus-visible>.hotspot-name{opacity:1;transform:none}
+.room-hotspot.is-identified{border-color:#9adeffb5}.room-hotspot.is-identified>.hotspot-marker{opacity:1;color:#b8e8ff;border-color:#9adeffb5}
+.room-hotspot--character{border-radius:35%}.room-hotspot--character>.hotspot-name{left:auto;right:0}
+.room-hotspot--workstation>.hotspot-name{left:auto;right:0}
+.room-loading{position:absolute;z-index:4;bottom:5%;left:4%;display:flex;align-items:center;gap:9px;font:10px/1.5 ui-monospace,monospace;background:#10202de0;color:#e3fff0;padding:12px 17px;border:1px solid #79968a66}
+.room-loading span{width:5px;height:5px;background:#b5e7ad;border-radius:50%;animation:homelab-cursor 1s steps(1) infinite}
+
+/* The hint rests on the floor of the room, at the bottom left. */
+.room-hint{position:absolute;z-index:5;bottom:2.2%;left:3.4%;display:flex;align-items:center;gap:8px;block-size:1.9rem;padding:0 1em;border:1px solid var(--line-strong);border-radius:999px;background:color-mix(in oklab,var(--theme-paper) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--theme-ink);font:clamp(9px,.75vw,12px)/1 var(--font-mono);letter-spacing:.02em;pointer-events:none}
+.room-hint>span{color:var(--theme-accent);font-size:15px}
+
+/* The status bubble: what the lab is doing right now, in one small glass pill on the room. It lives outside the turntable, so it
+   stays put when the room turns to the rear view. The hint rests opposite it. Glass on the theme colours, so Day, Dusk and Night follow. */
+.room-dock{position:absolute;inset:0;z-index:6;pointer-events:none}
+.lab-bubble{position:absolute;right:3.4%;bottom:2.2%;display:grid;gap:5px;inline-size:max-content;min-inline-size:min(15rem,46%);max-inline-size:min(21rem,46%);padding:.55rem .95rem .6rem;border:1px solid var(--line-strong);border-radius:1.1rem;background:color-mix(in oklab,var(--theme-paper) 82%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--theme-ink);pointer-events:auto}
+.lab-bubble-text{min-width:0}
+.lab-bubble-phase{margin:0 0 3px;color:var(--theme-accent);font:500 8.5px/1.4 var(--font-mono);letter-spacing:.14em;text-transform:uppercase}.lab-bubble-phase:empty{display:none}
+.lab-bubble-headline{margin:0;font-family:var(--font-serif);font-size:clamp(16px,1.3vw,19px);font-weight:400;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+.lab-bubble-headline::before{content:'';display:inline-block;inline-size:7px;block-size:7px;margin-inline-end:9px;vertical-align:.1em;border-radius:50%;background:color-mix(in srgb,var(--theme-accent) 67%,#d4f8e1);box-shadow:0 0 9px color-mix(in srgb,var(--theme-accent) 45%,transparent)}
+.homelab[data-phase]:not([data-phase=idle]) .lab-bubble-headline::before{background:var(--theme-accent);animation:lab-pulse 1.6s ease-in-out infinite}
+@keyframes lab-pulse{50%{opacity:.35}}
+.lab-bubble-action{margin:3px 0 0;color:var(--theme-muted);font-size:clamp(10.5px,.82vw,12px);line-height:1.4;text-wrap:pretty}
+.homelab-progress{display:flex;align-items:center;gap:10px;color:var(--theme-muted);font:9px/1.4 ui-monospace,monospace}.homelab-progress>span:empty{display:none}
+.homelab-progress [role=progressbar]{height:2px;background:var(--theme-rule);overflow:hidden}.homelab-progress [role=progressbar]>i{display:block;height:100%;width:var(--progress,0%);background:var(--theme-accent);transition:width .3s linear}
+.homelab-progress [role=progressbar]{flex:1;min-width:60px;border-radius:999px}.homelab-progress [role=progressbar]>i{border-radius:999px}
+
+/* The control bar under the room: the story controls first, then the view controls, then the console. */
+.homelab-controls-left,.homelab-controls-right,.homelab-controls-set{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.homelab-controls-left{gap:6px 4px}
+.homelab-controls button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:34px;padding:6px 11px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--theme-muted);font-size:11px;line-height:1.2;white-space:nowrap}
+.homelab-controls button:hover,.homelab-controls button:focus-visible{border-color:var(--theme-rule);background:var(--theme-surface);color:var(--theme-ink)}
+.homelab-controls button[aria-pressed=true]{color:var(--theme-ink)}
+.homelab-controls .control-dot{width:4px;height:4px;border-radius:50%;background:var(--theme-muted)}.homelab-controls button[aria-pressed=true] .control-dot{background:var(--theme-accent)}
+.homelab-controls #lab-reset{min-width:34px;font-size:18px}
+.homelab-controls-set+.homelab-controls-set{margin-inline-start:6px;padding-inline-start:10px;border-inline-start:1px solid var(--theme-rule)}
+.homelab-deskbar{position:relative;padding:0 var(--pad) 8px;background:var(--strip);border-bottom:1px solid var(--line)}
+.homelab-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px}
+.homelab-quiet-note{padding:10px var(--pad);border-bottom:1px solid var(--theme-rule);color:var(--theme-muted);font-size:11px}
+.homelab-toast{position:fixed;z-index:1001;bottom:24px;left:50%;transform:translateX(-50%);background:var(--theme-paper);border:1px solid var(--theme-accent);color:var(--theme-ink);padding:14px 20px;box-shadow:0 10px 50px #0004;max-width:calc(100% - 32px);font-size:12px;line-height:1.6;text-align:center}
+.homelab-dialog{margin:auto;padding:28px;background:var(--theme-paper);color:var(--theme-ink);border:1px solid var(--theme-rule);box-shadow:0 30px 160px #0009;max-width:calc(100vw - 32px);max-height:calc(100dvh - 40px);overflow:auto}
+.homelab-dialog::backdrop{background:#030b13a6;backdrop-filter:blur(3px)}
+.homelab-dialog>header{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:24px}.homelab-dialog>header .homelab-eyebrow{color:var(--theme-muted)}.homelab-dialog>header button{background:none;border:1px solid var(--theme-rule);width:34px;height:34px;font-size:24px;font-weight:400;flex-shrink:0;line-height:1}.homelab-dialog>header h2{margin-top:8px;font-size:28px;letter-spacing:-.055em;line-height:1.1}.homelab-dialog>footer{margin-top:25px;border-top:1px solid var(--theme-rule);padding-top:15px;color:var(--theme-muted);font:8px/1.6 ui-monospace,monospace;letter-spacing:.04em}
+.homelab-inspector{width:390px;margin:auto 24px auto auto}.inspector-kind{font:9px/1.4 ui-monospace,monospace;color:var(--theme-accent);margin-bottom:12px}.homelab-inspector>h2{font-size:31px;letter-spacing:-.055em;line-height:1.07;margin-bottom:16px}.inspector-description{font-size:12px;line-height:1.8;color:var(--theme-muted)}.inspector-status{display:flex;align-items:center;gap:8px;font-size:11px;padding:17px 0;margin-top:10px;border-bottom:1px solid var(--theme-rule)}.inspector-status i{height:5px;width:5px;border-radius:50%;background:#80c69c}.inspector-status[data-health=degraded] i{background:#d7a45d}.inspector-status[data-health=failed] i{background:#e07878}.inspector-metrics{display:grid;gap:16px;margin-block:24px}.inspector-metric>div:first-child{display:flex;justify-content:space-between;font:9px/1.4 ui-monospace,monospace;color:var(--theme-muted);margin-bottom:7px}.inspector-metric .metric-track{height:3px;background:var(--theme-rule)}.inspector-metric .metric-track i{display:block;height:100%;background:var(--theme-accent);width:var(--value,0%);transition:width .4s}.inspector-stories{display:grid;gap:8px}.inspector-stories>p{font-size:9px;color:var(--theme-muted);margin-bottom:3px}.inspector-stories button{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px;border:1px solid var(--theme-rule);background:var(--theme-surface);font-size:10px;text-align:left}.inspector-stories button:hover{border-color:var(--theme-accent)}
+.homelab-console{width:760px}.console-status{display:flex;align-items:center;gap:8px;font:9px/1.4 ui-monospace,monospace;border-bottom:1px solid var(--theme-rule);padding-bottom:14px}.console-feed{height:260px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--theme-ink);font:11px/1.85 ui-monospace,SFMono-Regular,Consolas,monospace;padding:20px 0;margin:0;scrollbar-width:thin}.homelab-console form{display:flex;gap:12px;align-items:center;border:1px solid var(--theme-rule);padding:9px 12px;font:11px/1.4 ui-monospace,monospace}.homelab-console label{color:var(--theme-accent);flex-shrink:0}.homelab-console input{font:inherit;min-width:0;flex:1;background:none;border:0;color:var(--theme-ink);padding:5px}.homelab-console form button{background:none;border:0;font-size:20px;color:var(--theme-accent)}.console-hint{margin-top:13px;font-size:10px;color:var(--theme-muted);line-height:1.7}
+
+/* 1200px and up: the room is full width and the bar under it sits on the page. */
+@media(min-width:1200px){
+  .homelab-deskbar{padding-top:6px;background:transparent}
+}
+@media(min-width:1800px){.homelab-typebar{margin-top:12px;padding:9px 16px;min-width:360px}}
+
+/* 761 to 1199px: the name sits on the wall in one row; the bubble and the hint rest on the floor of the room, the controls sit under it. */
+@media(min-width:761px) and (max-width:1199px){
+  .homelab-art{display:flex;flex-direction:column}
+  .homelab-viewport{order:2}
+  .room-dock{order:3;position:relative;inset:auto;block-size:0}
+  .lab-bubble{right:clamp(16px,3.4vw,40px);bottom:10px;max-inline-size:min(20rem,calc(100% - 23rem))}
+  .room-hint{order:3;position:relative;bottom:auto;left:auto;align-self:flex-start;margin:calc(-1.9rem - 12px) 0 12px clamp(16px,3.4vw,40px)}
+  .homelab-copy{max-width:66%}
+  .homelab-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(14px,2.2vw,28px);align-items:end}
+  .homelab-copy h1{margin:0;font-size:clamp(40px,6vw,64px)}
+  .homelab-mission{font-size:clamp(13px,1.85vw,19px)}
+  .homelab-typebar{margin-top:6px;padding:5px 10px;min-width:0;gap:9px}
+  .homelab-corner{font-size:8px;gap:7px}.homelab-corner>span:last-child{padding-left:7px;margin-left:0}
+}
+
+/* 760px and below: everything stacks. */
+@media(max-width:760px){
+  .homelab-art{display:flex;flex-direction:column}
+  .homelab-copy{position:relative;top:auto;left:auto;order:0;max-width:none;padding:14px var(--pad) 12px;pointer-events:auto}
+  .homelab-copy>.homelab-eyebrow{margin-bottom:6px;font-size:9px}
+  .homelab-copy h1{margin:0 0 8px;font-size:clamp(52px,17vw,68px)}
+  .homelab-mission{font-size:16px;line-height:1.3}
+  .homelab-typebar{margin-top:12px;gap:11px;min-width:min(315px,100%);padding:8px 11px;font-size:10px}
+  .homelab-corner{position:relative;top:auto;right:auto;order:1;margin:0 var(--pad) 10px;padding:0;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;font-size:7px;gap:8px}.homelab-corner>span:last-child{margin-left:auto;padding-left:10px}
+  .homelab-viewport{order:2;overflow-x:auto;overflow-y:hidden;perspective:1500px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}.homelab-viewport::-webkit-scrollbar{display:none}
+  .homelab-art:not([data-whole=true]) .homelab-world{width:max(720px,205vw)}.homelab-art[data-whole=true] .homelab-world{width:100%}
+  .room-hint{order:3;position:relative;bottom:auto;left:auto;block-size:auto;padding:8px var(--pad);border:0;border-top:1px solid var(--theme-rule);border-bottom:1px solid var(--theme-rule);border-radius:0;background:var(--theme-paper);color:var(--theme-muted);font-size:9px;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .room-popout{display:none}.homelab-viewport::after{height:25px}
+  
+  .room-dock{order:3;position:relative;inset:auto;block-size:0}
+  .lab-bubble{right:auto;left:var(--pad);bottom:10px;min-inline-size:0;max-inline-size:calc(100% - 2 * var(--pad));padding:.55rem .85rem .6rem;border-radius:1rem}
+  .lab-bubble-headline{font-size:16px}.lab-bubble-action{font-size:11px}
+  .homelab-deskbar{padding:6px var(--pad) 10px}.homelab-controls{gap:6px}.homelab-controls button{min-height:38px;padding-inline:9px;font-size:10px}.homelab-controls-right{margin-left:auto}
+  .homelab-controls-left{display:grid;flex:1 1 100%;gap:6px}
+  .homelab-controls-set+.homelab-controls-set{margin:0;padding:0;border:0}
+  .homelab-controls-set:first-child button{flex:1 1 auto;min-height:40px;border-color:var(--theme-rule);font-size:11px}
+  .homelab-quiet-note{font-size:10px}
+  .room-face-front{transform:translateZ(6px)}.room-face-rear{transform:rotateY(180deg) translateZ(6px)}.room-loading{font-size:8px;bottom:4%;padding:8px 10px}.room-hotspot>.hotspot-marker{width:11px;height:11px;line-height:9px;font-size:8px;right:-3px;top:-3px}.room-hotspot>.hotspot-name{font-size:7px;padding:5px}
+  .homelab-dialog{padding:21px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}.homelab-dialog>header{margin-bottom:20px}.homelab-dialog>header h2{font-size:24px}.homelab-inspector{margin:auto 12px;width:calc(100vw - 24px)}.homelab-inspector>h2{font-size:29px}.homelab-console form{font-size:10px;gap:6px;padding-inline:8px}.console-feed{font-size:10px;height:240px}.console-status{font-size:8px}.console-hint{font-size:9px}
+}
+@media(max-width:370px){.homelab-copy h1{font-size:50px}.homelab-typebar{gap:8px;font-size:9px}.homelab-controls button{padding-inline:7px;font-size:9px}}
+
+@media(prefers-reduced-motion:reduce){.room-turntable,.room-ambient,.room-environment,.room-emissions,.room-hotspot,.type-cursor,.room-loading span,.lab-bubble-headline::before{transition:none;animation:none}.type-cursor{opacity:1}}
+html[data-motion=off] .type-cursor,.homelab[data-paused=true] .type-cursor{animation:none;opacity:1}
+html[data-motion=off] .lab-bubble-headline::before,.homelab[data-paused=true] .lab-bubble-headline::before{animation:none}
+html[data-motion=off] .homelab :is(.room-turntable,.room-ambient,.room-environment,.room-hotspot),.homelab[data-paused=true] .room-turntable{transition:none;animation:none}
+html[data-motion=off] .homelab-progress [role=progressbar]>i,html[data-motion=off] .metric-track i{transition:none}
+@media(prefers-reduced-motion:reduce){.homelab-progress [role=progressbar]>i,.metric-track i{transition:none}}
+.homelab[data-blackout=true] :is(.homelab-copy,.homelab-corner){color:#f4f1e8}
+.homelab[data-blackout=true] .lab-bubble{background:#0e1a22d9;color:#e6f5ed;border-color:#7f99977a}
+.homelab[data-blackout=true] .lab-bubble :is(.lab-bubble-action,.homelab-progress){color:#b9cbc6}
+.homelab[data-blackout=true] .homelab-typebar{background:#10202be8;color:#e6f5ed;border-color:#7f99977a}
+.homelab[data-blackout=true] .type-prompt{color:#a8beb8}.homelab[data-blackout=true] .homelab-copy h1>span{color:#b6efbf}.homelab[data-blackout=true] .type-cursor{background:#b6efbf}
+@media(max-width:760px){.homelab[data-blackout=true] :is(.homelab-copy,.homelab-corner){background:#0d171e}}
+
+/* The floor dissolves into the page; the greeting is drawn above that seam. */
+.homelab-viewport::after{content:'';position:absolute;z-index:2;inset:auto 0 0;height:clamp(22px,7vw,128px);background:linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--theme-paper) 75%,transparent) 76%,var(--theme-paper) 100%);pointer-events:none}
+.homelab-art[data-detail=true] .homelab-viewport::after{display:none}
+.room-popout{position:absolute;top:0;left:0;width:100%;height:auto;z-index:7;pointer-events:none}
+.room-theme-wash{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.72;background:radial-gradient(ellipse 28% 31% at 87% 57%,color-mix(in srgb,var(--theme-accent) 19%,transparent),transparent 78%),radial-gradient(ellipse 44% 20% at 47% 76%,color-mix(in srgb,var(--theme-accent) 12%,transparent),transparent 72%);transition:background .3s}
+.room-face-rear .room-theme-wash{transform:scaleX(-1)}
+.homelab .room-live-dot{background:color-mix(in srgb,var(--theme-accent) 67%,#d4f8e1);box-shadow:0 0 9px color-mix(in srgb,var(--theme-accent) 45%,transparent)}
+.room-hotspot--character{will-change:transform}
+
+/* Load sequence */
+.homelab .room-environment{transition:opacity .6s ease,filter .7s ease}
+html.js .homelab .room-environment:not(.is-loaded){opacity:0}
+.room-face-rear .room-environment{color:transparent;font-size:0}
+.homelab .room-emissions{opacity:0;transition:opacity .8s ease .05s}
+.homelab[data-ready=true] .room-emissions{opacity:1}
+@media(prefers-reduced-motion:reduce){.homelab .room-emissions,.homelab .room-environment{transition:none}}
+html[data-motion=off] .homelab :is(.room-emissions,.room-environment){transition:none}
+
+/* Dialogs */
+.homelab-dialog{border-radius:1.75rem;border-color:var(--line-strong);background:color-mix(in oklab,var(--theme-paper) 94%,transparent);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:0 40px 140px -20px rgb(0 0 0/.75)}
+.homelab-dialog>header button{border-radius:999px}
+.homelab-dialog>footer:empty{display:none}

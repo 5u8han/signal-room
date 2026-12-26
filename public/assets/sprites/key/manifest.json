@@ -1,0 +1,21 @@
+{
+  "name": "key",
+  "frame": {
+    "w": 360,
+    "h": 460
+  },
+  "cols": 8,
+  "rows": 6,
+  "count": 48,
+  "loop": true,
+  "anchor": {
+    "x": 0.5,
+    "y": 0.5
+  },
+  "poster_size": {
+    "w": 576,
+    "h": 736
+  },
+  "atlas": "atlas.webp",
+  "poster": "poster.webp"
+}

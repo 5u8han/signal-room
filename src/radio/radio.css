@@ -1,0 +1,81 @@
+/* The player deck. It stays dark in every theme, like a piece of hardware on the desk.
+   The ids and data-state values are the playback engine's contract (src/radio/engine.js). */
+.radio-deck {
+  --deck-accent: color-mix(in oklab, var(--theme-accent) 62%, #f1ffeb);
+  min-width: 0;
+  background: #0c1116;
+  color: #e9f0ed;
+  border: 1px solid color-mix(in oklab, var(--deck-accent) 20%, #3a464c);
+  border-radius: 1.75rem;
+  overflow: hidden;
+  box-shadow: 0 50px 120px -40px rgb(0 0 0 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.06);
+  isolation: isolate;
+}
+.radio-deck-header, .radio-deck-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+}
+.radio-deck-header, .radio-screen-label, .radio-deck-footer button {
+  font-family: var(--font-mono);
+  letter-spacing: 0.1em;
+}
+.radio-deck-header { font-size: 10px; border-bottom: 1px solid #28333a; }
+.radio-deck-header strong { font-weight: 600; }
+.radio-deck-header small { display: block; color: #a1afa9; margin-top: 3px; font-size: 8px; }
+#radio-status { color: var(--deck-accent); text-align: right; max-width: 24ch; letter-spacing: 0.035em; }
+.radio-screen {
+  position: relative;
+  min-height: 370px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 50% 60%, color-mix(in oklab, var(--deck-accent) 12%, transparent), transparent 72%),
+    repeating-linear-gradient(0deg, transparent 0 19px, #ffffff09 19px 20px),
+    repeating-linear-gradient(90deg, transparent 0 19px, #ffffff09 19px 20px),
+    #070b10;
+}
+#radio-stage { position: relative; width: 100%; height: 370px; }
+#radio-stage-note { position: absolute; inset: auto 8px 24px; text-align: center; color: #a1afa9; font-size: 11px; pointer-events: none; }
+.radio-screen-label { position: absolute; top: 10px; right: 14px; color: #a1afa9; font-size: 8px; pointer-events: none; }
+.radio-deck-footer { border-top: 1px solid #28333a; min-height: 76px; }
+.radio-deck-footer button {
+  padding: 10px 16px;
+  border: 1px solid color-mix(in oklab, var(--deck-accent) 55%, #303a40);
+  border-radius: 999px;
+  background: #121a22;
+  color: var(--deck-accent);
+  font-size: 11px;
+  transition: background-color 0.25s, transform 0.25s;
+}
+.radio-deck-footer button:hover:enabled { background: #1d2a35; }
+.radio-deck-footer button:active:enabled { transform: scale(0.97); }
+.radio-deck-footer button:disabled { opacity: 0.5; }
+.radio-deck-footer audio { width: 100%; min-width: 0; }
+.radio-meter { display: flex; align-items: flex-end; gap: 3px; height: 22px; }
+.radio-meter i {
+  width: 4px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--deck-accent);
+  transform-origin: bottom;
+  transform: scaleY(0.2);
+  opacity: 0.5;
+}
+.radio-deck[data-state="playing"] .radio-meter i { animation: radio-level 0.9s ease-in-out infinite alternate; opacity: 1; }
+.radio-meter i:nth-child(3n) { animation-delay: -0.65s !important; }
+.radio-meter i:nth-child(3n + 1) { animation-delay: -0.31s !important; }
+.radio-meter i:nth-child(4n) { height: 65%; }
+.radio-meter i:nth-child(7n) { height: 81%; }
+@keyframes radio-level { from { transform: scaleY(0.2); } to { transform: scaleY(0.9); } }
+@media (prefers-reduced-motion: reduce) {
+  .radio-deck[data-state="playing"] .radio-meter i { animation: none; transform: scaleY(0.72); }
+}
+:root[data-motion="off"] .radio-deck[data-state="playing"] .radio-meter i { animation: none; transform: scaleY(0.72); }
+.radio-noscript { padding: 12px 20px; font-size: 12px; text-decoration: underline; }
+@media (max-width: 370px) {
+  .radio-deck-footer { padding-inline: 12px; }
+  .radio-meter { gap: 2px; }
+}

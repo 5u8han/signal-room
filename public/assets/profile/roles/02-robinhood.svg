@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 190" width="1280" height="190" role="img" aria-labelledby="t">
+  <title id="t">2024 to 2025: Support Engineer at Robinhood, contract. The tools used in this role drift by in the background.</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0e2a2b"/>
+      <stop offset="0.55" stop-color="#1c5453"/>
+      <stop offset="1" stop-color="#3c8c7c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#8fe3b8" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#8fe3b8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="scrim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#050b14" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#050b14" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fadeG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity=".07"/>
+      <stop offset=".40" stop-color="#fff" stop-opacity=".13"/>
+      <stop offset=".70" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="fade" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="190">
+      <rect width="1280" height="190" fill="url(#fadeG)"/>
+    </mask>
+    <clipPath id="card"><rect width="1280" height="190" rx="22"/></clipPath>
+    <symbol id="g-checklist" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7l1.8 1.8L9.5 5.5M4.5 14l1.8 1.8 3.2-3.3M12.5 7.5H20M12.5 14.5H20"/></g></symbol><symbol id="g-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h10a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3V4.5z"/><path d="M8 17h10"/></g></symbol><symbol id="g-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10H11l-4.5 3.5V15.5H4z"/></g></symbol><symbol id="g-cloud" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 7 9.5 4.25 4.25 0 0 0 7 18z"/></g></symbol><symbol id="g-video" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="12.5" height="12" rx="2"/><path d="M15.5 10.5L21 7.5v9l-5.5-3z"/></g></symbol><symbol id="g-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="3.5"/><path d="M11.5 12H21M17.5 12v3M20 12v2"/></g></symbol><symbol id="g-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.2-2.9 7.7-7 9.5-4.1-1.8-7-5.3-7-9.5V6l7-3z"/><path d="M9 12l2 2 4-4"/></g></symbol><symbol id="g-laptop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></g></symbol><symbol id="g-server" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="6.5" rx="1.5"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="1.5"/><path d="M7 7.25h.01M7 16.75h.01"/></g></symbol><symbol id="g-package" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.2v9.6L12 21l-8-4.2V7.2L12 3z"/><path d="M4 7.2l8 4.3 8-4.3M12 11.5V21"/></g></symbol>
+    <g id="r0"><g transform="translate(0.0,0)"><rect class="pill" width="150.0" height="42" rx="21"/><use class="ic" href="#g-checklist" x="14" y="11" width="20" height="20"/><text class="chip" x="43" y="26.5" textLength="89.0" lengthAdjust="spacing">ServiceNow</text></g><g transform="translate(221.9,0)"><rect class="pill" width="92.9" height="42" rx="21"/><use class="ic" href="#g-checklist" x="14" y="11" width="20" height="20"/><text class="chip" x="43" y="26.5" textLength="31.9" lengthAdjust="spacing">Jira</text></g><g transform="translate(386.7,0)"><rect class="pill" width="139.7" height="42" rx="21"/><use class="ic" href="#g-book" x="14" y="11" width="20" height="20"/><text class="chip" x="43" y="26.5" textLength="78.7" lengthAdjust="spacing">Confluence</text></g><g transform="translate(598.3,0)"><rect class="pill" width="101.3" height="42" rx="21"/><use class="ic" href="#g-chat" x="14" y="11" width="20" height="20"/><text class="chip" x="43" y="26.5" textLength="40.3" lengthAdjust="spacing">Slack</text></g><g transform="translate(771.5,0)"><rect class="pill" width="194.9" height="42" rx="21"/><use class="ic" href="#g-cloud" x="14" y="11" width="20" height="20"/><text class="chip" x="43" y="26.5" textLength="133.9" lengthAdjust="spacing">Google Workspace</text></g><g transform="translate(1038.3,0)"><rect class="pill" width="163.0" height="42" rx="21"/><use class="ic" href="#g-cloud" x="14" y="11" width="20" height="20"/><text class="chip" x="43" y="26.5" textLength="102.0" lengthAdjust="spacing">Microsoft 365</text></g><g transform="translate(1273.2,0)"><rect class="pill" width="154.9" height="42" rx="21"/><use class="ic" href="#g-video" x="14" y="11" width="20" height="20"/><text class="chip" x="43" y="26.5" textLength="93.9" lengthAdjust="spacing">Zoom Rooms</text></g></g><g id="r1"><g transform="translate(0.0,0)"><rect class="pill" width="92.9" height="42" rx="21"/><use class="ic" href="#g-key" x="14" y="11" width="20" height="20"/><text class="chip" x="43" y="26.5" textLength="31.9" lengthAdjust="spacing">Okta</text></g><g transform="translate(144.0,0)"><rect class="pill" width="119.9" height="42" rx="21"/><use class="ic" href="#g-key" x="14" y="11" width="20" height="20"/><text class="chip" x="43" y="26.5" textLength="58.9" lengthAdjust="spacing">YubiKey</text></g><g transform="translate(315.0,0)"><rect class="pill" width="204.5" height="42" rx="21"/><use class="ic" href="#g-shield" x="14" y="11" width="20" height="20"/><text class="chip" x="43" y="26.5" textLength="143.5" lengthAdjust="spacing">FIDO2 and Touch ID</text></g><g transform="translate(570.6,0)"><rect class="pill" width="136.9" height="42" rx="21"/><use class="ic" href="#g-laptop" x="14" y="11" width="20" height="20"/><text class="chip" x="43" y="26.5" textLength="76.0" lengthAdjust="spacing">JAMF Pro</text></g><g transform="translate(758.6,0)"><rect class="pill" width="240.2" height="42" rx="21"/><use class="ic" href="#g-laptop" x="14" y="11" width="20" height="20"/><text class="chip" x="43" y="26.5" textLength="179.2" lengthAdjust="spacing">Apple Business Manager</text></g><g transform="translate(1049.9,0)"><rect class="pill" width="121.4" height="42" rx="21"/><use class="ic" href="#g-server" x="14" y="11" width="20" height="20"/><text class="chip" x="43" y="26.5" textLength="60.4" lengthAdjust="spacing">FleetDM</text></g><g transform="translate(1222.4,0)"><rect class="pill" width="226.5" height="42" rx="21"/><use class="ic" href="#g-package" x="14" y="11" width="20" height="20"/><text class="chip" x="43" y="26.5" textLength="165.5" lengthAdjust="spacing">Zero-touch deployment</text></g></g>
+  </defs>
+  <style>
+    .when { font: 500 19px "Avenir Next", "Segoe UI", "SF Pro Text", "Helvetica Neue", Inter, "DM Sans", "Open Sans", Arial, sans-serif; letter-spacing: .5px; }
+    .role { font: 500 30px "Avenir Next", "Segoe UI", "SF Pro Text", "Helvetica Neue", Inter, "DM Sans", "Open Sans", Arial, sans-serif; fill: #f4f7f6; }
+    .where { font: 500 20px "Avenir Next", "Segoe UI", "SF Pro Text", "Helvetica Neue", Inter, "DM Sans", "Open Sans", Arial, sans-serif; }
+    .chip { font: 500 15.5px "Avenir Next", "Segoe UI", "SF Pro Text", "Helvetica Neue", Inter, "DM Sans", "Open Sans", Arial, sans-serif; fill: #eaf4f5; }
+    .tag { font: 500 13.5px "Avenir Next", "Segoe UI", "SF Pro Text", "Helvetica Neue", Inter, "DM Sans", "Open Sans", Arial, sans-serif; }
+    .pill { fill: #fff; fill-opacity: .09; stroke: #fff; stroke-opacity: .22; }
+    .ic { color: #eaf4f5; }
+    .gl { animation: gl 22s ease-in-out infinite alternate; }
+    @keyframes gl { from { transform: translateX(-50px); } to { transform: translateX(70px); } }
+    @media (prefers-reduced-motion: reduce) { .a0, .a1, .gl { animation: none !important; } }
+
+    @keyframes s0 { to { transform: translateX(-1500.0px); } } .a0 { animation: s0 68.2s linear infinite normal; animation-delay: -6.8s; } @keyframes s1 { to { transform: translateX(-1500.0px); } } .a1 { animation: s1 55.6s linear infinite reverse; animation-delay: -34.4s; }
+  </style>
+
+  <g clip-path="url(#card)">
+    <rect width="1280" height="190" fill="url(#bg)"/>
+    <ellipse class="gl" cx="1010" cy="60" rx="420" ry="190" fill="url(#glow)"/>
+    <g mask="url(#fade)">
+      <g transform="translate(0,34)"><g class="a0"><use href="#r0"/><use href="#r0" x="1500.0"/></g></g><g transform="translate(0,106)"><g class="a1"><use href="#r1"/><use href="#r1" x="1500.0"/></g></g>
+    </g>
+    <rect width="760" height="190" fill="url(#scrim)"/>
+    <text class="when" x="64" y="64" fill="#bff0d2">2024 – 2025</text>
+    <g transform="translate(198.1,45)"><rect width="78.0" height="26" rx="13" fill="none" stroke="#bff0d2" stroke-opacity=".65"/><text class="tag" x="12" y="17.5" textLength="54.0" lengthAdjust="spacing" fill="#bff0d2">Contract</text></g>
+    <text class="role"><tspan x="64" y="104">Support Engineer</tspan></text>
+    <text class="where" x="64" y="142" fill="#d8f3e8">Robinhood</text>
+  </g>
+  <rect x=".5" y=".5" width="1279" height="189" rx="21.5" fill="none" stroke="#fff" stroke-opacity=".10"/>
+</svg>

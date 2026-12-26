@@ -1,5 +1,5 @@
 import {isAdmin} from './auth.js';
-const allowed=new Set(['page_view','engagement','case_open','theme_change','film_play','resume_download','outbound_click']);
+const allowed=new Set(['page_view','engagement','case_open','theme_change','film_play','resume_download','outbound_click','concept_select']);
 export function json(data,status=200){return new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}})}
 const small=(value,max=80)=>typeof value==='string'?value.trim().slice(0,max):'';
 const campaign=value=>/^[a-zA-Z0-9_. -]{0,80}$/.test(value||'')?small(value):'';
@@ -33,13 +33,14 @@ export async function overview(env,range){
  const map=new Map(series.map(row=>[row.date,row]));const filled=Array.from({length:days},(_,i)=>{const date=new Date(start);date.setUTCDate(date.getUTCDate()+i);const key=date.toISOString().slice(0,10);return map.get(key)||{date:key,views:0,visitors:0}});
  return{mode:env.LOCAL_DEV?'local':'production',totals:current,previous:prior,series:filled,pages,referrers,campaigns,events,inquiries,updatedAt:new Date().toISOString()};
 }
+export function demoOverview(range){const days={'7d':7,'30d':30,'90d':90}[range]||30,{start}=dates(days);const series=Array.from({length:days},(_,i)=>{const date=new Date(start);date.setUTCDate(date.getUTCDate()+i);const views=48+Math.round(i*2.3+Math.sin(i*.75)*18);return{date:date.toISOString().slice(0,10),views,visitors:Math.round(views*.7)}});const views=series.reduce((sum,r)=>sum+r.views,0);return{mode:'demo',totals:{views,visitors:Math.round(views*.65),engagedSessions:Math.round(views*.3),resumeDownloads:37,filmPlays:198,inquiries:0},previous:{views:Math.round(views*.74),visitors:Math.round(views*.51),engagedSessions:Math.round(views*.22),resumeDownloads:25,filmPlays:130,inquiries:0},series,pages:[{path:'/',views:Math.round(views*.45),engaged:Math.round(views*.45*.4)},{path:'/work.html',views:Math.round(views*.24),engaged:Math.round(views*.24*.4)},{path:'/about.html',views:Math.round(views*.18),engaged:Math.round(views*.18*.4)},{path:'/atlas.html',views:Math.round(views*.13),engaged:Math.round(views*.13*.4)}],referrers:[{source:'Direct',views:Math.round(views*.4)},{source:'linkedin.com',views:Math.round(views*.36)},{source:'github.com',views:Math.round(views*.24)}],campaigns:[{source:'linkedin',medium:'social',campaign:'field-notes-demo',views:148,conversions:23},{source:'github',medium:'profile',campaign:'portfolio-demo',views:96,conversions:18}],events:[{name:'page_view',count:views},{name:'film_play',count:198},{name:'case_open',count:95},{name:'resume_download',count:37}],inquiries:[],updatedAt:new Date().toISOString()}}
 export async function handleAPI(request,env){
  const url=new URL(request.url),path=url.pathname;
  if(path==='/api/config'&&request.method==='GET')return json({tracking:!!env.DB&&(!!env.LOCAL_DEV||!!env.ANALYTICS_SALT),mode:env.LOCAL_DEV?'local':'production',turnstileSiteKey:env.TURNSTILE_SITE_KEY||null,correspondence:!!env.LOCAL_DEV||!!env.TURNSTILE_SECRET});
  if(path.startsWith('/api/admin/')){
   if(!await isAdmin(request,env))return json({error:'Cloudflare Access sign-in is required.'},401);
   if(!env.DB)return json({error:'Database binding is not configured.'},503);
-  if(path==='/api/admin/overview'&&request.method==='GET'){const range=url.searchParams.get('range')||'30d';if(!['7d','30d','90d'].includes(range))return json({error:'Invalid range.'},400);return json(await overview(env,range))}
+  if(path==='/api/admin/overview'&&request.method==='GET'){const range=url.searchParams.get('range')||'30d';if(!['7d','30d','90d'].includes(range))return json({error:'Invalid range.'},400);if(url.searchParams.get('demo')==='1')return json(demoOverview(range));return json(await overview(env,range))}
   const match=/^\/api\/admin\/inquiries\/([a-f0-9-]{36})$/.exec(path);
   if(match&&request.method==='PATCH'){if(!sameOrigin(request,env))return json({error:'Origin not allowed.'},403);let data;try{data=await body(request)}catch{return json({error:'Invalid body.'},400)}if(!['new','reviewed','archived'].includes(data.status))return json({error:'Invalid status.'},400);const row=await env.DB.prepare('UPDATE inquiries SET status=? WHERE id=? RETURNING id,status').bind(data.status,match[1]).first();return row?json(row):json({error:'Note not found.'},404)}
   return json({error:'Not found.'},404);

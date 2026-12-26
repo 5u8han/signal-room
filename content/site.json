@@ -1,0 +1,344 @@
+{
+  "person": {
+    "name": "Subhan Noeman",
+    "handle": "5u8han",
+    "city": "Chicago, Illinois"
+  },
+  "links": {
+    "email": "info@5u8han.dev",
+    "linkedin": "https://www.linkedin.com/in/5u8han",
+    "github": "https://github.com/5u8han",
+    "resume": "assets/Subhan-Resume.pdf",
+    "x": "https://twitter.com/5u8han"
+  },
+  "home": {
+    "hello": {
+      "title": "Hey, I’m Subhan",
+      "paragraphs": [
+        "I’m a support engineer in Chicago, and you might also know me as 5u8han. For seven-plus years my job has been keeping devices, identities and people connected: endpoints, identity and access, collaboration tools, and calm, white-glove support.",
+        "Right now I’m growing into systems administration across macOS, Windows and Linux, with cloud and hybrid architecture in the picture. The road ahead on the [Experience](experience.html#roadmap) page shows where I’ve been and what comes next."
+      ],
+      "now": [
+        ["Working", "Senior Desktop Support / Support Engineer at Tropicana Brands Group (contract)"],
+        ["Learning", "Java, JavaScript, SQL, Laravel, Docker, Kubernetes and the Microsoft 365 suite"],
+        ["btw", "I use Arch"]
+      ]
+    },
+    "climb": {
+      "eyebrow": "How I got here",
+      "title": "The *climb*",
+      "lead": "The data center didn’t appear out of thin air. Every layer below it got me here.",
+      "steps": [
+        { "name": "Helpdesk", "line": "Where it started: tickets, resets and a calm voice on the line.", "skills": ["Tier 1, 2 and 3 support", "ServiceNow (incident, change, request, CMDB)", "Knowledge base and SOP writing"] },
+        { "name": "Desktop", "line": "Every Windows and Mac in the building, imaged and deployed.", "skills": ["Microsoft Intune", "SCCM / MECM (ConfigMgr)", "JAMF Pro"] },
+        { "name": "Networking", "line": "Why it won’t connect: VLANs, VPNs, firewalls and cable runs.", "skills": ["VLANs", "Cisco Catalyst and Meraki", "Wireshark"] },
+        { "name": "Cloud", "line": "Identity and services that live elsewhere: Entra ID and Okta.", "skills": ["Azure AD (Microsoft Entra ID)", "Okta", "Microsoft Azure"] },
+        { "name": "Infrastructure", "line": "The layer under the apps: servers, AD and virtualization.", "skills": ["Active Directory", "VMware vSphere and ESXi", "Proxmox VE"] },
+        { "name": "Data center", "line": "The hardware itself: racks, power, iLO and iDRAC, cabling.", "skills": ["HPE ProLiant and Dell PowerEdge", "IPMI, iDRAC and iLO", "Rack and stack"] }
+      ],
+      "next": { "name": "…and so on", "line": "Systems administration is next, across macOS, Windows and Linux.", "label": "The road ahead", "href": "experience.html#roadmap" }
+    },
+    "lab": {
+      "eyebrow": "The lab",
+      "title": "Ten *repair* stories",
+      "text": "Something breaks, and the character at the desk, a stylized me, reads the alert, traces it from the console, fixes the right rack and checks the result. Pick one and it plays out at the top of the page.",
+      "link": ["More about the lab", "skills.html#lab"]
+    },
+    "moments": {
+      "title": "Moments",
+      "happy": {
+        "title": "Happy moments",
+        "items": [
+          "A new hire’s laptop that just works on day one",
+          "A script that replaces an hour of clicking",
+          "Standing up a whole office, from cable runs to phones",
+          "Tracking a stubborn problem to its root cause"
+        ]
+      },
+      "learning": {
+        "title": "Learning moments",
+        "items": [
+          "Documentation is part of the fix",
+          "Escalate with evidence",
+          "Automate the repeatable parts",
+          "Communication is most of the job"
+        ]
+      }
+    }
+  },
+  "experience": {
+    "eyebrow": "Experience and roadmap",
+    "title": "Where I’ve been, and where I’m headed",
+    "lead": "Newest first. The five most recent roles are contracts, and the oldest, Chicago Lab Services, started as a full-time infrastructure build and became on-call support. The tools from each role drift by in the background of its card.",
+    "note": "Months and locations come from my résumé. A few of the dates overlap, and they stay as written.",
+    "rolesTitle": "Eight roles, newest first",
+    "roles": [
+      {
+        "id": "tropicana", "card": "01-tropicana.svg",
+        "employer": "Tropicana Brands Group",
+        "title": "Senior Desktop Support / Support Engineer",
+        "period": "Jul 2025 – Present", "location": "Chicago, IL", "label": "Contract",
+        "blurb": "I look after the technology at multiple offices, on-site and across sites, including white-glove support for the C-level team. The work covers Windows and macOS troubleshooting, Microsoft 365 and Okta accounts, and conference rooms.",
+        "points": [
+          "On-site and cross-site support across multiple office locations, including white-glove support for C-level executives",
+          "Windows and macOS troubleshooting: hardware, software, performance, access and authentication",
+          "Microsoft 365, Teams, Outlook and SharePoint support for email, collaboration and cloud-service issues",
+          "Identity and access with Okta and Google Workspace: onboarding and offboarding, MFA setup, password resets and access troubleshooting",
+          "Microsoft Teams Rooms, Zoom Rooms and AV: configuring, deploying and supporting conference rooms",
+          "Endpoint provisioning, asset tracking and device lifecycle across sites, plus patching and compliance",
+          "LAN, Wi-Fi, VPN and connectivity troubleshooting, escalating complex issues to infrastructure and engineering",
+          "SOPs and knowledge base articles that keep support consistent"
+        ]
+      },
+      {
+        "id": "robinhood", "card": "02-robinhood.svg",
+        "employer": "Robinhood",
+        "title": "Support Engineer",
+        "period": "Nov 2024 – Dec 2025", "location": "Chicago, IL", "label": "Contract",
+        "blurb": "I was the link between employees, executives and the engineers behind the systems: tickets in ServiceNow and Jira, accounts in Okta, Google Workspace, Slack and Microsoft 365, and a Mac and iOS fleet run with JAMF Pro, Apple Business Manager, Okta and FleetDM.",
+        "points": [
+          "Triaged and escalated tickets in ServiceNow and Jira, with detailed documentation for the engineers who picked them up",
+          "Administered Google Workspace, Slack, Okta and Microsoft 365: provisioning, access control, MFA and authentication troubleshooting",
+          "Zero-touch deployment, automated provisioning and compliance tracking for macOS and iOS with JAMF Pro, Apple Business Manager, Okta and FleetDM",
+          "YubiKey management with FIDO2, OTP and Touch ID, and Okta profile enrollment",
+          "Onboarding and offboarding, including large-batch endpoint provisioning and shipping for new-hire waves, with onboarding documentation and automated setup",
+          "Rolled out iOS, macOS and app updates and supported releases and change management",
+          "Scripts and regular meetings on recurring issues; fixes written up in Confluence and internal articles",
+          "White-glove support for C-level stakeholders, plus Zoom Rooms and AV",
+          "Investigated application errors and service disruptions through logs, system metrics and user reports"
+        ]
+      },
+      {
+        "id": "illinois-doit", "card": "03-illinois-doit.svg",
+        "employer": "Illinois Department of Innovation and Technology (DoIT)",
+        "title": "Helpdesk, Desktop & Network Specialist",
+        "period": "Mar 2024 – Nov 2024", "location": "Chicago, IL", "label": "Contract",
+        "blurb": "Helpdesk, desktop and network work for a state agency, with Windows images, PXE boot and SCCM task sequences for Dell, HP and Lenovo machines across sites.",
+        "points": [
+          "Tracked tickets, assets and CMDB records in ServiceNow, working with developers, IT teams, vendors and service desk agents on knowledge base updates and improvements",
+          "Cross-site and batch Windows deployments with SCCM/MECM and PXE boot, with driver packs, BIOS updates and firmware in the task sequences",
+          "Windows ISO images built per department and use case, packaged with software, drivers and configuration",
+          "Active Directory, Azure AD, Exchange, Intune and VMware AirWatch administration",
+          "Hardware testing: thermal analysis, speed benchmarking, crash testing, battery life and feature validation",
+          "SCCM reporting pushed to Power BI, plus PowerShell and SQL queries for troubleshooting and reporting",
+          "Support for laptops, desktops, printers, Cisco and Avaya VoIP and SIP phones, AV, mobile devices and conference rooms (Zoom, Webex) across Windows, macOS and Linux",
+          "SolarWinds monitoring of servers, switches, firewalls and hosts, and remote access support for Cisco AnyConnect, OpenVPN and Zscaler"
+        ]
+      },
+      {
+        "id": "kirkland-ellis", "card": "04-kirkland-ellis.svg",
+        "employer": "Kirkland & Ellis LLP",
+        "title": "Desktop Support Analyst III",
+        "period": "Jan 2024 – Mar 2024", "location": "Chicago, IL", "label": "Contract",
+        "blurb": "Law-firm support runs on deadlines, so the job was timely desk-side help for attorneys, paralegals and staff, with confidentiality and as little downtime as possible.",
+        "points": [
+          "First- and second-line support for attorneys and staff, tracked in the KESM ticketing system, with knowledge base contributions",
+          "Tier 2/3 desktop support for Windows 10, macOS and Microsoft 365: imaging, driver conflicts, application errors, diagnostics, patching and SCCM deployments",
+          "Accounts, membership, profiles and policies through Active Directory, Azure AD, Intune and AirWatch, plus onboarding and offboarding",
+          "Outlook troubleshooting: delivery failures, PST/OST corruption, calendar sync, mailbox permissions, shared mailboxes, delegate access and iManage integration",
+          "Avaya SIP phones through Avaya CM: extensions, voicemail, call routing and groups, SIP registration, one-way audio, QoS and VLAN tagging",
+          "WLAN, WAP, DNS, DHCP, VLAN, VPN, QoS, load balancer and SNMP troubleshooting, monitored with SolarWinds",
+          "Secure printing where users authenticate with print cards or IDs linked to billing accounts: access, queues and chargebacks",
+          "Conference room AV and mobile device management for iOS and Android"
+        ]
+      },
+      {
+        "id": "alter-domus", "card": "05-alter-domus.svg",
+        "employer": "Alter Domus",
+        "title": "Desktop, Network & Infrastructure Support Specialist",
+        "period": "Sep 2023 – Jan 2024", "location": "Chicago, IL", "label": "Contract",
+        "blurb": "Support that stretched from laptops to the datacenter: servers, switches, firewalls and the alerts that come with them. I was the first point of contact for technical issues, and the go-between for developers, engineers, VPs and clients.",
+        "points": [
+          "Tracked and triaged issues in ServiceNow and wrote Confluence knowledge articles",
+          "Users, permissions and policies in Active Directory and Azure AD",
+          "Cisco, Dell, HPE and Supermicro servers, Cisco Catalyst switches and Sophos Firewall configuration",
+          "Datacenter alerts and server health through IPMI, iDRAC and iLO: diagnosed HDD, RAM and PSU failures, reviewed logs, coordinated vendor RMAs and recorded asset changes in the CMDB",
+          "DNS, TCP/IP, DHCP, routing, NAT and VLAN troubleshooting with Wireshark and SolarWinds",
+          "Software deployment, patching, remote support and application packaging with SCCM",
+          "Microsoft 365, VMware ESXi and vSphere with VM provisioning, Google Workspace, Teams, Zoom, Salesforce and DocuSign",
+          "VPN support (Cisco AnyConnect, OpenVPN, WireGuard, Pulse Secure, Zscaler, JumpCloud) and VoIP through CUCM",
+          "Trained and onboarded team members on company technology, and took part in multi-site migrations in a hybrid cloud environment with minimal downtime"
+        ]
+      },
+      {
+        "id": "endeavour-health", "card": "06-endeavour-health.svg",
+        "employer": "Endeavour Health – Swedish Hospital",
+        "title": "Desktop, Network & Infrastructure Support Analyst",
+        "period": "Jul 2022 – Sep 2023", "location": "Chicago, IL", "label": "",
+        "blurb": "Level 2/3 support in a hospital environment: endpoints, phones and the datacenter machines behind them, with directory and virtualization work in between.",
+        "points": [
+          "Level 2/3 support for desktops, laptops, printers, AV equipment, Cisco VoIP phones, mobile devices and datacenter machines, with knowledge base updates and issue-pattern reporting",
+          "Account provisioning in Active Directory, Azure AD and Exchange; GPOs, Wi-Fi and SSO access, mailbox and distribution list permissions",
+          "Cross-site Windows deployment with SCCM/MECM and PXE, with driver packs, BIOS and firmware in the task sequences",
+          "Exchange and Outlook troubleshooting (mailbox corruption, sync failures, connectivity) and account recovery with BitLocker and local admin tools",
+          "VMware ESXi and vSphere: created and managed VMs, allocated resources and resolved host and storage alerts, monitored with SolarWinds, iDRAC, iLO and IPMI",
+          "Citrix XenDesktop and XenApp delivery, and Cisco CUCM telephony",
+          "Cisco AnyConnect VPN issues, plus 2FA, MFA, SSO and passwordless sign-in",
+          "Weekly reports on ongoing issues across teams, and BigFix for recurring problems"
+        ]
+      },
+      {
+        "id": "dyopath", "card": "07-dyopath.svg",
+        "employer": "DyoPath LP (MSP)",
+        "title": "Service Desk Analyst 3 & Team Lead",
+        "period": "Oct 2021 – Jul 2022", "location": "Houston, TX", "label": "Remote",
+        "blurb": "High-volume service desk work at a managed service provider, for clients in healthcare, finance and enterprise, and the role where I led a team of technical specialists.",
+        "points": [
+          "Tier 1/2/3 support across multiple client environments, looking for recurring issues and fixing their causes",
+          "ServiceNow for ticket routing, incidents, change management, requests and asset and CMDB tracking, with KB articles written and updated",
+          "Identity management with Azure AD, Oracle IAM, SailPoint and Active Directory: provisioning, deprovisioning, group policy and access control",
+          "Endpoint configuration and deployment with SCCM, VMware Horizon and Intune: imaging, patching, application deployment and compliance checks",
+          "Exchange Online and hybrid Exchange with Outlook: mailbox migrations, shared mailboxes, calendar sync, PST recovery and Autodiscover failures",
+          "BitLocker, VPN (Cisco AnyConnect, SonicWall), DNS and DHCP, mapped drives, print servers and logon scripts",
+          "Worked with Field Service Onsite teams: remote troubleshooting was documented and exhausted before a dispatch, which reduced escalations",
+          "Managed, trained and led the team, watched the call and ticket queues and routed incidents; ShadowBackup for file versioning"
+        ]
+      },
+      {
+        "id": "chicago-lab-services", "card": "08-chicago-lab-services.svg",
+        "employer": "Chicago Lab Services Inc.",
+        "title": "Desktop Support",
+        "period": "Jan 2018 – Present", "location": "Chicago, IL", "label": "Per diem",
+        "blurb": "The longest-running role on this page. It began as a full-time build, where I planned the company’s IT from the ground up, and it continues as on-call support: troubleshooting, patching, upgrades and changes.",
+        "points": [
+          "Planned, sized, procured and deployed the environment: PCs, laptops, printers, servers, firewalls, gateways, routers, switches, SIP phones, security cameras and cabling",
+          "Racked servers and switches, terminated Cat5e and Cat6 Ethernet, and configured VLANs, PoE switches and gateways",
+          "Windows Server 2019 and Active Directory: provisioning, role-based access and GPOs for the accounting, laboratory and operations teams",
+          "Wolters Kluwer accounting software (sessions, custom print services, accounts, settings and profiles) and Labsoft for the lab, with lab machines joined to the lab server over RS-232 to RJ45 and users synced from Active Directory with custom roles",
+          "Kept everything current on a release basis: Windows and driver updates, application patches and firmware across endpoints, servers and network devices",
+          "A 3CX phone system with Yealink handsets, SIP fax integration and print-server queues for inbound fax routing, and pfSense for NAT, port forwarding, SIP traffic, VPN access, segmentation and QoS",
+          "The company website and online presence on Drupal and SiteGround, with outside developers building a secure patient and doctor portal for lab reports (HIPAA and state compliant)",
+          "Endpoint security with McAfee; contracted third-party Nmap and penetration testing and implemented the remediations"
+        ]
+      }
+    ],
+    "roadmap": {
+      "id": "roadmap",
+      "title": "The road ahead",
+      "intro": "I’m heading toward systems administration across macOS, Windows and Linux, with cloud and hybrid architecture as part of the picture. Filled dots are where I’ve been, rings are what’s next.",
+      "image": "assets/profile/roadmap.svg",
+      "lanes": [
+        {
+          "name": "macOS",
+          "done": [["macOS support", "desktop and executive"], ["JAMF Pro and Apple Business Manager", "zero-touch deployment"], ["FleetDM and Okta", "compliance, MFA, YubiKey"]],
+          "next": ["Own the Mac fleet", "baselines and patching"]
+        },
+        {
+          "name": "Windows",
+          "done": [["Active Directory", "GPO, Exchange, Azure AD"], ["SCCM, PXE and Intune", "imaging and deployment"], ["Windows Server labs", "AD, DNS, IIS (2019, 2025)"]],
+          "next": ["Servers and hybrid identity", "Entra ID with on-prem AD"]
+        },
+        {
+          "name": "Linux",
+          "done": [["Linux fundamentals", "RHEL, CentOS, Debian"], ["Arch as a daily driver", "btw, I use Arch"], ["Virtualization lab", "Proxmox, KVM, LXC, ZFS"]],
+          "next": ["Production Linux", "patching, hardening, K8s"]
+        }
+      ],
+      "merge": "The three lanes merge into hybrid and cloud architecture (Azure, GCP, Cloudflare; ESXi, Proxmox, Hyper-V) and then into a systems administrator role across macOS, Windows and Linux.",
+      "accomplishmentsTitle": "Accomplishments so far",
+      "accomplishments": [
+        "Built a company’s IT from scratch at Chicago Lab Services",
+        "Ran macOS and iOS fleets with JAMF Pro, ABM, Okta and FleetDM",
+        "Built zero-touch Windows deployments and ran large-batch hardware rollouts",
+        "Led a service desk team at an MSP"
+      ]
+    },
+    "credentials": {
+      "id": "credentials",
+      "title": "Education and credentials",
+      "education": {"school": "Northeastern Illinois University", "degree": "Bachelor’s in Computer Science", "period": "Aug 2020 – Mar 2023", "place": "Chicago, IL"},
+      "certs": ["CompTIA A+", "CompTIA Network+", "CompTIA Security+", "ITIL v4 Foundation (in progress)"]
+    }
+  },
+  "skills": {
+    "eyebrow": "Skills and the home lab",
+    "title": "What I work with, and where I practice it",
+    "lead": "Everything I work with, grouped for scanning, and then the home lab behind the room on the front page.",
+    "skillboardTitle": "Skillboard",
+    "searchLabel": "Filter the skills",
+    "searchHint": "Try Okta, VLAN or Proxmox",
+    "groups": [
+      {"name": "Operating systems and devices", "items": ["Windows 10 and 11", "Windows Server 2016 to 2025", "macOS", "iOS", "Android device management", "Linux (RHEL, CentOS, Debian)", "Arch Linux", "Microsoft Surface (Laptop 5 and 6, Pro 9)", "Dell, HP and Lenovo hardware", "Printers and secure printing"]},
+      {"name": "Endpoint management and deployment", "items": ["Microsoft Intune", "SCCM / MECM (ConfigMgr)", "PXE boot and task sequences", "Driver, BIOS and firmware packaging", "Windows image building", "Application packaging", "VMware AirWatch (Workspace ONE UEM)", "JAMF Pro", "Apple Business Manager", "FleetDM", "Zero-touch deployment", "Large-batch provisioning", "Device lifecycle and asset tracking", "Patch management", "BigFix", "BitLocker", "FileVault", "Group Policy (GPO)", "Hardware testing", "Power BI reporting"]},
+      {"name": "Servers, security and compliance", "items": ["Server hardware (Cisco, Dell, HPE, Supermicro)", "HPE ProLiant and Dell PowerEdge", "IPMI, iDRAC and iLO", "Hardware diagnostics and RMA", "Firmware updates", "Rack and stack", "IIS", "Nginx and Apache (LAMP)", "Print servers", "McAfee Endpoint Security", "Endpoint compliance", "Security policy enforcement", "Healthcare compliance support (HIPAA, state)", "Penetration test remediation", "Discretion with confidential information"]},
+      {"name": "Identity and access", "items": ["Active Directory", "Azure AD (Microsoft Entra ID)", "Okta", "SSO", "MFA", "YubiKey and FIDO2", "OTP and Touch ID", "Passwordless sign-in", "LDAP", "Oracle IAM", "SailPoint", "User provisioning and deprovisioning", "Role-based access control", "Mailbox and distribution list permissions"]},
+      {"name": "Microsoft 365, Google and collaboration", "items": ["Microsoft 365 (E1, E3, E5)", "Exchange Online and hybrid Exchange", "Outlook", "Teams", "SharePoint and OneDrive", "Google Workspace", "Slack", "Zoom and Zoom Rooms", "Microsoft Teams Rooms", "Webex", "Conference room AV", "Salesforce and DocuSign support", "iManage"]},
+      {"name": "Service management and documentation", "items": ["ServiceNow (incident, change, request, CMDB)", "Jira", "Confluence", "Knowledge base and SOP writing", "Incident, problem and change management", "Release management", "Root cause and log analysis", "ITIL v4 (in progress)", "Management reporting"]},
+      {"name": "Virtualization, cloud and hybrid", "items": ["VMware vSphere and ESXi", "VMware Horizon", "Citrix XenDesktop and XenApp", "Hyper-V", "Proxmox VE", "QEMU-KVM", "LXC and Docker", "Kubernetes (learning)", "ZFS and Btrfs", "Microsoft Azure", "Google Cloud Platform", "Cloudflare Workers and Pages", "Hybrid cloud migration", "VM provisioning", "Backup software"]},
+      {"name": "Networking, voice and video", "items": ["TCP/IP", "DNS", "DHCP", "VLANs", "Routing and NAT", "Wi-Fi", "QoS", "SNMP", "Load balancers (Kemp)", "Cisco Catalyst and Meraki", "pfSense", "Sophos Firewall", "SonicWall", "Wireshark", "SolarWinds", "VPN (Cisco AnyConnect, OpenVPN, WireGuard, Pulse Secure, Zscaler, JumpCloud)", "Structured cabling (Cat5e, Cat6)", "PoE", "Network segmentation", "Cisco CUCM and desk phones", "Avaya CM and SIP phones", "3CX", "Yealink", "SIP troubleshooting and fax"]},
+      {"name": "Scripting, development and web", "items": ["PowerShell", "SQL", "Python", "C# and ASP.NET", "Java", "JavaScript", "HTML and CSS", "C and C++", "Laravel (learning)", "PyQt", "Arduino", "Git and GitHub", "Drupal", "Logstash and Kibana", "Photoshop"]},
+      {"name": "Support, leadership and industries", "items": ["Tier 1, 2 and 3 support", "White-glove executive support", "Remote and on-site support", "Team leadership and training", "Cross-team collaboration and escalation", "Vendor and RMA coordination", "Procurement and sizing", "Multi-site deployment projects", "Industry: financial services", "Industry: legal", "Industry: healthcare", "Industry: public sector", "Industry: consumer goods", "Industry: managed service provider (MSP)"]}
+    ],
+    "credentialsLine": "CompTIA A+, Network+ and Security+; ITIL v4 Foundation (in progress); Bachelor’s in Computer Science, Northeastern Illinois University (2020 to 2023).",
+    "lab": {
+      "id": "lab",
+      "title": "The home lab",
+      "paragraphs": [
+        "The home page of this site, Signal Room, opens on my home lab. Something breaks, and the character at the desk, a stylized me, reads the alert, traces it from the console, fixes the right rack, checks the result and heads back."
+      ],
+      "image": "assets/profile/home-lab.webp",
+      "imageAlt": "Animated render of the Signal Room home page, an illustrated home lab with a parts bench, four server racks and a desk. A storage drive fails, and the character at the desk reads the alert, uses the console, replaces the drive at the rack, checks the result and returns to the desk.",
+      "caption": "One storage drive failure, sped up 2×. Ten repair stories play out on the page, from failed drives and power supplies to network failover, upgrades and power outages.",
+      "projectsTitle": "Projects and research",
+      "projectsIntro": "The hands-on side of my work, in plain terms:",
+      "projects": [
+        "Server hardware: HPE ProLiant and Dell PowerEdge, hosting Docker and LXC containers and virtual machines on VMware ESXi, Hyper-V, Proxmox and QEMU-KVM, with ZFS and Btrfs for storage",
+        "Windows Server 2019 and 2025: Active Directory, domain controllers, DNS, forests and IIS web services",
+        "Web apps in HTML, CSS and JavaScript on Nginx and Apache in a full LAMP stack, with GitHub for version control: branching, merges, pulls and automated updates",
+        "Networking: a Kemp load balancer, network segmentation, DHCP and DNS probing, and VLAN tagging (trunk and access)",
+        "Cisco Catalyst switches with port profiles, VLANs and port security to enforce secure network access",
+        "Procuring and deploying server hardware to match what an application or an institution needs"
+      ],
+      "storiesTitle": "Ten repair stories",
+      "storiesIntro": "Each one plays out on the home page. Pick one here to jump straight to it."
+    }
+  },
+  "stages": {
+    "experience": {
+      "id": "access",
+      "eyebrow": "Interlude · Access",
+      "title": "A key for every *door*",
+      "word": "Access",
+      "beats": [
+        {
+          "kicker": "01 · Day one",
+          "title": "Doors open on the first morning.",
+          "text": "Accounts, devices and access ready before a new hire arrives, so the first day is about the work."
+        },
+        {
+          "kicker": "02 · Every day",
+          "title": "The right keys, and no more.",
+          "text": "Role-based access, MFA and hardware keys across Okta, Entra ID and Google Workspace, explained kindly."
+        },
+        {
+          "kicker": "03 · Last day",
+          "title": "And locking up behind.",
+          "text": "Access removed, devices recovered, records tidy. The last day matters as much as the first."
+        }
+      ]
+    },
+    "skills": {
+      "id": "racked",
+      "eyebrow": "Interlude · Racked",
+      "title": "Racked and *ready*",
+      "word": "Racked",
+      "beats": [
+        {
+          "kicker": "01 · Hardware",
+          "title": "Slide it into the rack.",
+          "text": "Imaging, rack and stack, cable runs. The physical side of the job still matters, and I like it."
+        },
+        {
+          "kicker": "02 · Software",
+          "title": "Then teach it to behave.",
+          "text": "Windows, macOS and Linux, patched, managed and documented, with a script for the repeatable parts."
+        },
+        {
+          "kicker": "03 · The lab",
+          "title": "And break it on purpose.",
+          "text": "The home lab is where I try things safely. Ten repair stories play out in the room on the front page."
+        }
+      ]
+    }
+  }
+}

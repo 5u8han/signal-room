@@ -1,23 +1,46 @@
 {
   "name": "signal-room",
-  "version": "1.0.0",
-  "description": "5u8han.dev — interactive homelab and engineering portfolio",
-  "main": "index.js",
+  "version": "0.6.0-alpha",
+  "description": "5u8han.dev — interactive homelab, engineering portfolio and After Hours Radio",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "dev": "node server.mjs",
+    "dev:site": "vite",
+    "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "typecheck": "tsc --noEmit",
     "check": "node scripts/check.mjs",
-    "test": "node --test tests/*.test.mjs",
-    "cf:check": "WRANGLER_LOG_PATH=.local/wrangler-logs WRANGLER_SEND_METRICS=false wrangler deploy --dry-run",
-    "cf:dev": "wrangler dev"
+    "test": "node --test \"tests/*.test.mjs\"",
+    "cf:check": "wrangler deploy --dry-run --outdir .local/cf-dry-run",
+    "cf:dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "preview": "node scripts/make-preview.mjs",
+    "preview:local": "vite preview"
   },
   "keywords": [],
   "author": "",
   "license": "UNLICENSED",
   "type": "module",
   "dependencies": {
-    "jose": "^6.2.15"
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@fontsource/carlito": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.0",
+    "jose": "^6.2.15",
+    "motion": "^14.14.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
     "wrangler": "^4.157.0"
   },
   "private": true

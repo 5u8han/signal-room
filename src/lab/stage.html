@@ -1,0 +1,73 @@
+    <section class="homelab" aria-labelledby="home-title">
+      <div class="homelab-art">
+        <div class="homelab-copy">
+          <p class="homelab-eyebrow">SUBHAN NOEMAN / SUPPORT ENGINEER / CHICAGO</p>
+          <div class="homelab-head">
+            <h1 id="home-title">5u8han<span aria-hidden="true">_</span></h1>
+            <div class="homelab-tag">
+              <p class="homelab-mission">From the helpdesk to the data center,<br class="desktop-break"> one layer at a time.</p>
+              <div class="homelab-typebar" aria-hidden="true"><span class="type-prompt">~/5u8han</span><span id="homelab-typed">Helpdesk.</span><span class="type-cursor"></span></div>
+            </div>
+          </div>
+          <p class="sr-only">Support engineer in Chicago, working up from the helpdesk through desktop, networking, cloud and infrastructure toward the data center.</p>
+        </div>
+        <div class="homelab-corner"><span class="room-live-dot"></span><span>HOME LAB</span><span id="room-side">FRONT / 01</span></div>
+        <div id="room-viewport" class="homelab-viewport" tabindex="0" role="region" aria-label="Interactive illustrated home lab; inspect machines with the buttons in the room">
+          <div class="homelab-world" id="room-world">
+            <div class="room-turntable" id="room-turntable">
+              <div class="room-face room-face-front" id="room-face-front">
+                <img class="room-environment" src="assets/homelab/room-front.webp" width="1672" height="941" alt="An illustrated version of my home lab: a parts bench on the left, four server racks, a central KVM table and printer, and my desk on the right with a super-ultrawide monitor and a laptop." fetchpriority="high" decoding="async">
+                <div class="room-theme-wash" aria-hidden="true"></div>
+                <div class="room-ambient" aria-hidden="true"></div>
+                <canvas id="room-front-canvas" class="room-emissions" aria-hidden="true"></canvas>
+                <div id="front-hotspots" class="room-hotspots" role="group" aria-label="Inspect the home lab"></div>
+              </div>
+              <div class="room-face room-face-rear" id="room-face-rear" aria-hidden="true" inert>
+                <img class="room-environment" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/homelab/room-rear.webp" width="1672" height="941" alt="The rear service view of the same lab, with server power supplies, PDUs, rear network ports and cable loops." decoding="async">
+                <div class="room-theme-wash" aria-hidden="true"></div>
+                <div class="room-ambient" aria-hidden="true"></div>
+                <canvas id="room-rear-canvas" class="room-emissions" aria-hidden="true"></canvas>
+                <div id="rear-hotspots" class="room-hotspots" role="group" aria-label="Inspect the rear service bays"></div>
+              </div>
+              <div class="room-depth" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="room-loading" id="room-loading" role="status"><span></span>Opening the home lab…</div>
+        </div>
+        <div class="room-dock">
+          <div class="lab-bubble" id="lab-hud" role="group" aria-label="What the lab is doing">
+            <div class="lab-bubble-text">
+              <p class="lab-bubble-phase" id="lab-phase"></p>
+              <p class="lab-bubble-headline" id="lab-headline">All checks passing.</p>
+              <p class="lab-bubble-action" id="lab-action">A little gaming. The lab keeps running.</p>
+            </div>
+            <div class="homelab-progress" id="lab-progress" hidden><span id="lab-repair-step"></span><div role="progressbar" aria-label="Repair story progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><span id="lab-queue"></span></div>
+          </div>
+        </div>
+        <div class="room-hint"><span aria-hidden="true">↖</span> Touch a machine. There’s a story behind every light.</div>
+      </div>
+      <canvas id="room-popout" class="room-popout" aria-hidden="true" hidden></canvas>
+      <div class="homelab-deskbar">
+        <div class="homelab-controls" role="group" aria-label="Home lab controls">
+          <div class="homelab-controls-left">
+            <div class="homelab-controls-set" role="group" aria-label="Story controls">
+              <button type="button" id="lab-pause" aria-pressed="false"><span aria-hidden="true">Ⅱ</span><span class="control-label">Pause</span></button>
+              <button type="button" id="lab-step" hidden>Next step →</button>
+              <button type="button" id="lab-auto" aria-pressed="true"><i class="control-dot"></i>Auto incidents</button>
+              <button type="button" id="lab-greet"><span aria-hidden="true">↗</span>Say hello</button>
+            </div>
+            <div class="homelab-controls-set" role="group" aria-label="View controls">
+              <button type="button" id="lab-flow" aria-pressed="true"><span aria-hidden="true">⇄</span>Traffic</button>
+              <button type="button" id="lab-sound" aria-pressed="false"><span aria-hidden="true">◌</span><span class="control-label">Sound off</span></button>
+              <button type="button" id="lab-zoom" aria-pressed="false"><span aria-hidden="true">⤢</span><span class="control-label">Detail view</span></button>
+            </div>
+          </div>
+          <div class="homelab-controls-right"><button type="button" id="lab-console-open" aria-haspopup="dialog">Console <span aria-hidden="true">&gt;_</span></button><button type="button" id="lab-reset" aria-label="Reset the lab to healthy operation" title="Reset the lab">↺</button></div>
+        </div>
+      </div>
+      <p class="homelab-announcement sr-only" id="lab-announcement" role="status"></p>
+      <p class="homelab-quiet-note" id="lab-quiet-note" hidden>Motion is quiet. Inspect the room or use Next step to follow a repair.</p>
+      <p class="homelab-toast" id="lab-toast" role="status" hidden></p>
+    </section>
+  <dialog class="homelab-dialog homelab-inspector" id="lab-inspector" aria-labelledby="inspector-title"><header><p class="homelab-eyebrow">INSIDE THE LAB</p><button type="button" data-close-dialog aria-label="Close device inspection">×</button></header><p class="inspector-kind" id="inspector-kind"></p><h2 id="inspector-title"></h2><p class="inspector-description" id="inspector-description"></p><div class="inspector-status" id="inspector-status"></div><div class="inspector-metrics" id="inspector-metrics"></div><div class="inspector-stories" id="inspector-stories"></div></dialog>
+  <dialog class="homelab-dialog homelab-console" id="lab-console" aria-labelledby="console-title"><header><div><p class="homelab-eyebrow">KVM / iLO / iDRAC / IPMI</p><h2 id="console-title">The management console.</h2></div><button type="button" data-close-dialog aria-label="Close management console">×</button></header><div class="console-status"><span class="room-live-dot"></span><span id="console-state">All checks passing</span></div><pre class="console-feed" id="console-feed" tabindex="0" aria-label="Recent lab events"></pre><form id="console-command-form"><label for="console-command">5u8han@homelab:~$</label><input id="console-command" name="command" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="help" maxlength="100"><button type="submit" aria-label="Run command">↵</button></form><p class="console-hint">Try btop, lsblk, df -h, journalctl, or help.</p></dialog>

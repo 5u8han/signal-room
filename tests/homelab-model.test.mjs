@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createHomelabModel,DEVICES,SCENARIOS} from '../dist/homelab-model.js';
+import {createHomelabModel,DEVICES,SCENARIOS} from '../src/lab/homelab-model.js';
 
 function reach(model,phase,limit=1000){for(let index=0;index<limit;index++){const state=model.getState();if(state.phase===phase)return state;model.advance(.1);}assert.fail('Did not reach phase '+phase);}
 function finish(model){return reach(model,'idle');}
