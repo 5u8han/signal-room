@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "sub-portfolio-studio",
+  "name": "signal-room",
   "main": "worker/index.js",
   "build": { "command": "npm run build" },
   "compatibility_date": "2026-11-04",
